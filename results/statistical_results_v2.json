@@ -1,0 +1,4664 @@
+{
+  "dataset_all5_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 54.398601398601386,
+    "friedman_p": 9.98288858492033e-08,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.545454545454546,
+      "PFCM": 9.272727272727273,
+      "EWFCM": 7.818181818181818,
+      "ERFCM": 5.454545454545454,
+      "KFCM-G": 9.363636363636363,
+      "L1WMFCM": 8.636363636363637,
+      "NC-FCM": 7.2727272727272725,
+      "TFCM": 7.2727272727272725,
+      "Win-EWFCM": 5.818181818181818,
+      "Win-ERFCM": 2.6363636363636362,
+      "CellRFCM": 5.0,
+      "CC-AFW-EFCM": 1.9090909090909092
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.17257364700481548,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.21406444441183384,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.19860959455127558,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.14424943376948082,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.21186239628832182,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.22456161613680733,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.19414078693985665,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1805610572377876,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.16877526933156603,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.08409294427627766,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.15872570600860633,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_contam4_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 52.2167832167832,
+    "friedman_p": 2.490633866568033e-07,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.363636363636363,
+      "PFCM": 9.727272727272727,
+      "EWFCM": 7.545454545454546,
+      "ERFCM": 6.0,
+      "KFCM-G": 9.090909090909092,
+      "L1WMFCM": 8.090909090909092,
+      "NC-FCM": 7.636363636363637,
+      "TFCM": 7.2727272727272725,
+      "Win-EWFCM": 5.818181818181818,
+      "Win-ERFCM": 3.1818181818181817,
+      "CellRFCM": 4.545454545454546,
+      "CC-AFW-EFCM": 1.7272727272727273
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.20489047417186565,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2540756721737832,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.22655139063503418,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.18958714708250232,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.23666226338869834,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.24322291254260486,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.21905490417044166,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2060110792831315,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.19007834007535432,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11851600095849242,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.17536696683209113,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_clean_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 30.962962962962965,
+    "friedman_p": 0.0011165580606645603,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.636363636363637,
+      "PFCM": 6.7272727272727275,
+      "EWFCM": 6.863636363636363,
+      "ERFCM": 3.590909090909091,
+      "KFCM-G": 8.363636363636363,
+      "L1WMFCM": 10.272727272727273,
+      "NC-FCM": 6.7727272727272725,
+      "TFCM": 6.7727272727272725,
+      "Win-EWFCM": 6.090909090909091,
+      "Win-ERFCM": 3.5454545454545454,
+      "CellRFCM": 6.818181818181818,
+      "CC-AFW-EFCM": 5.545454545454546
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 25.0,
+        "p_raw": 0.51953125,
+        "p_holm": 1.0,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.04330633833661471,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 0,
+          "loss_lt_rope": 5
+        }
+      },
+      "PFCM": {
+        "W_stat": 26.0,
+        "p_raw": 0.5771484375,
+        "p_holm": 1.0,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.05401953336403666,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 5,
+          "in_rope": 1,
+          "loss_lt_rope": 5
+        }
+      },
+      "EWFCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.244140625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.08684241021624127,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "ERFCM": {
+        "W_stat": 12.0,
+        "p_raw": 0.0673828125,
+        "p_holm": 0.5390625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": -0.0371014194826053,
+        "W_T_L": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 9
+        },
+        "ROPE_001": {
+          "win_gt_rope": 1,
+          "in_rope": 2,
+          "loss_lt_rope": 8
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.244140625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11266292788681621,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 2,
+          "loss_lt_rope": 2
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.021484375,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.14991643051361722,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 17.0,
+        "p_raw": 0.1748046875,
+        "p_holm": 0.73828125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0944843180175167,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 4
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 0,
+          "loss_lt_rope": 4
+        }
+      },
+      "TFCM": {
+        "W_stat": 15.0,
+        "p_raw": 0.123046875,
+        "p_holm": 0.73828125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.07876096905641207,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 2,
+          "loss_lt_rope": 3
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 17.0,
+        "p_raw": 0.1748046875,
+        "p_holm": 0.73828125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0835629863564129,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 1,
+          "loss_lt_rope": 4
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 14.0,
+        "p_raw": 0.1015625,
+        "p_holm": 0.7109375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": -0.05359928245258145,
+        "W_T_L": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 8
+        },
+        "ROPE_001": {
+          "win_gt_rope": 2,
+          "in_rope": 1,
+          "loss_lt_rope": 8
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 15.0,
+        "p_raw": 0.123046875,
+        "p_holm": 0.73828125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0921606627146673,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 1,
+          "loss_lt_rope": 4
+        }
+      }
+    }
+  },
+  "dataset_cellwise_mod_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 48.03496503496501,
+    "friedman_p": 1.4073229410214979e-06,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.909090909090909,
+      "PFCM": 8.545454545454545,
+      "EWFCM": 6.545454545454546,
+      "ERFCM": 3.4545454545454546,
+      "KFCM-G": 9.272727272727273,
+      "L1WMFCM": 8.454545454545455,
+      "NC-FCM": 7.636363636363637,
+      "TFCM": 8.454545454545455,
+      "Win-EWFCM": 6.2727272727272725,
+      "Win-ERFCM": 4.181818181818182,
+      "CellRFCM": 6.363636363636363,
+      "CC-AFW-EFCM": 1.9090909090909092
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.22161549880332804,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.26051069791168563,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2194206125850002,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09667608216364885,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2643473215739065,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2503783906781403,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2427388744806663,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.24694760968472637,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.22411454356400523,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09203774116411796,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2221201427121146,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_cellwise_gross_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 61.18181818181819,
+    "friedman_p": 5.588720226955483e-09,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.0,
+      "PFCM": 10.363636363636363,
+      "EWFCM": 6.454545454545454,
+      "ERFCM": 8.909090909090908,
+      "KFCM-G": 9.0,
+      "L1WMFCM": 6.909090909090909,
+      "NC-FCM": 8.090909090909092,
+      "TFCM": 7.454545454545454,
+      "Win-EWFCM": 3.6363636363636362,
+      "Win-ERFCM": 4.7272727272727275,
+      "CellRFCM": 3.6363636363636362,
+      "CC-AFW-EFCM": 1.8181818181818181
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2710638943564984,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.32548704345004137,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2523625144708192,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.29899488041619937,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.29151888284154653,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2605609795791424,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2822320182358527,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.275706380579198,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1910877478953932,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.16921677525200346,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.17852055844587908,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_casewise_10_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 27.839160839160854,
+    "friedman_p": 0.0034260787181975946,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 5.818181818181818,
+      "PFCM": 6.909090909090909,
+      "EWFCM": 8.818181818181818,
+      "ERFCM": 7.7272727272727275,
+      "KFCM-G": 6.454545454545454,
+      "L1WMFCM": 8.636363636363637,
+      "NC-FCM": 5.363636363636363,
+      "TFCM": 4.545454545454546,
+      "Win-EWFCM": 8.545454545454545,
+      "Win-ERFCM": 5.909090909090909,
+      "CellRFCM": 6.090909090909091,
+      "CC-AFW-EFCM": 3.1818181818181817
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.1708984375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09129799450115499,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 13.0,
+        "p_raw": 0.0830078125,
+        "p_holm": 0.33203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11783623192055756,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 1,
+          "loss_lt_rope": 3
+        }
+      },
+      "EWFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1959299615771957,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.1708984375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.16300158192314046,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 7.0,
+        "p_raw": 0.0185546875,
+        "p_holm": 0.1484375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13873509306852616,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 3,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1639107331969446,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 13.0,
+        "p_raw": 0.0830078125,
+        "p_holm": 0.33203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11433092406322919,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 1,
+          "loss_lt_rope": 3
+        }
+      },
+      "TFCM": {
+        "W_stat": 18.0,
+        "p_raw": 0.2060546875,
+        "p_holm": 0.33203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.06469255744392113,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 2,
+          "loss_lt_rope": 3
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.087890625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.17547507540916124,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 13.0,
+        "p_raw": 0.0830078125,
+        "p_holm": 0.33203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.06350434233572831,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 9.0,
+        "p_raw": 0.0322265625,
+        "p_holm": 0.1708984375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12235576850721676,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 1,
+          "loss_lt_rope": 3
+        }
+      }
+    }
+  },
+  "dataset_mixed_same_scale_ARI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 64.74825174825173,
+    "friedman_p": 1.2017201409308847e-09,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.2727272727272725,
+      "PFCM": 10.545454545454545,
+      "EWFCM": 8.181818181818182,
+      "ERFCM": 5.636363636363637,
+      "KFCM-G": 8.909090909090908,
+      "L1WMFCM": 8.909090909090908,
+      "NC-FCM": 7.454545454545454,
+      "TFCM": 7.2727272727272725,
+      "Win-EWFCM": 4.636363636363637,
+      "Win-ERFCM": 3.727272727272727,
+      "CellRFCM": 4.0,
+      "CC-AFW-EFCM": 1.4545454545454546
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2355845090264812,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.312468715412848,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2384924739071215,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.19967604382702053,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.25204775607081387,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2980415467161921,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.23691779990201847,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.23669776942468043,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.0419921875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.16963599343285754,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.14930514508212,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.17847139766315395,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_all5_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 50.74825174825173,
+    "friedman_p": 4.59005586807955e-07,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.454545454545454,
+      "PFCM": 9.545454545454545,
+      "EWFCM": 7.909090909090909,
+      "ERFCM": 6.2727272727272725,
+      "KFCM-G": 9.0,
+      "L1WMFCM": 8.272727272727273,
+      "NC-FCM": 7.090909090909091,
+      "TFCM": 7.363636363636363,
+      "Win-EWFCM": 5.363636363636363,
+      "Win-ERFCM": 2.909090909090909,
+      "CellRFCM": 4.818181818181818,
+      "CC-AFW-EFCM": 2.0
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.20554697258821156,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.26498894223129327,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.22492366617937778,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1758455986911958,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2390911508471791,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.24267523841917074,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.22005017311621258,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.20922339658476832,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.18623132056422875,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11726303237633945,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.17879666792388121,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_contam4_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 51.027972027972055,
+    "friedman_p": 4.086555280845213e-07,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.2727272727272725,
+      "PFCM": 10.0,
+      "EWFCM": 8.0,
+      "ERFCM": 7.2727272727272725,
+      "KFCM-G": 8.818181818181818,
+      "L1WMFCM": 7.7272727272727275,
+      "NC-FCM": 7.090909090909091,
+      "TFCM": 7.090909090909091,
+      "Win-EWFCM": 5.090909090909091,
+      "Win-ERFCM": 3.3636363636363638,
+      "CellRFCM": 4.2727272727272725,
+      "CC-AFW-EFCM": 2.0
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2395406952722846,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.30712738706456955,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.25683738754536345,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.22472777712267325,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2660296295730405,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2595056847020443,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.24658355910316015,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.23737433082231288,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.21196333608522358,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1531718097508458,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.19571177363925685,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_clean_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 36.364623243933615,
+    "friedman_p": 0.00014715584994184056,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.636363636363637,
+      "PFCM": 7.2727272727272725,
+      "EWFCM": 6.136363636363637,
+      "ERFCM": 3.5,
+      "KFCM-G": 8.636363636363637,
+      "L1WMFCM": 10.454545454545455,
+      "NC-FCM": 6.7727272727272725,
+      "TFCM": 7.136363636363637,
+      "Win-EWFCM": 5.7272727272727275,
+      "Win-ERFCM": 3.8181818181818183,
+      "CellRFCM": 7.363636363636363,
+      "CC-AFW-EFCM": 4.545454545454546
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 19.0,
+        "p_raw": 0.240234375,
+        "p_holm": 0.720703125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.06957208185191921,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 4
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 1,
+          "loss_lt_rope": 3
+        }
+      },
+      "PFCM": {
+        "W_stat": 21.0,
+        "p_raw": 0.3203125,
+        "p_holm": 0.720703125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09643516289818845,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 4
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 2,
+          "loss_lt_rope": 3
+        }
+      },
+      "EWFCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.1953125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09726878071543531,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "ERFCM": {
+        "W_stat": 16.0,
+        "p_raw": 0.1474609375,
+        "p_holm": 0.58984375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": -0.01968311503471374,
+        "W_T_L": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 8
+        },
+        "ROPE_001": {
+          "win_gt_rope": 2,
+          "in_rope": 2,
+          "loss_lt_rope": 7
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.029296875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1313372359437335,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.021484375,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1753534532876764,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.2939453125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11391662916842224,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 0,
+          "loss_lt_rope": 3
+        }
+      },
+      "TFCM": {
+        "W_stat": 11.0,
+        "p_raw": 0.0537109375,
+        "p_holm": 0.322265625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0966196596345905,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 0,
+          "loss_lt_rope": 3
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 14.0,
+        "p_raw": 0.1015625,
+        "p_holm": 0.5078125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.08330325848024943,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 4
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 2,
+          "loss_lt_rope": 3
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 19.0,
+        "p_raw": 0.240234375,
+        "p_holm": 0.720703125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": -0.02637207712168616,
+        "W_T_L": {
+          "wins": 4,
+          "ties": 0,
+          "losses": 7
+        },
+        "ROPE_001": {
+          "win_gt_rope": 3,
+          "in_rope": 1,
+          "loss_lt_rope": 7
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.0439453125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11113624506237875,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 3,
+          "loss_lt_rope": 0
+        }
+      }
+    }
+  },
+  "dataset_cellwise_mod_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 42.888111888111894,
+    "friedman_p": 1.1358871886316782e-05,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.2727272727272725,
+      "PFCM": 9.363636363636363,
+      "EWFCM": 6.454545454545454,
+      "ERFCM": 4.2727272727272725,
+      "KFCM-G": 9.454545454545455,
+      "L1WMFCM": 7.909090909090909,
+      "NC-FCM": 6.818181818181818,
+      "TFCM": 7.636363636363637,
+      "Win-EWFCM": 6.7272727272727275,
+      "Win-ERFCM": 4.2727272727272725,
+      "CellRFCM": 6.818181818181818,
+      "CC-AFW-EFCM": 2.0
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.24276295699747508,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.29950680972543736,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2384221966829888,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1274505689245023,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2805966772533006,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2520767419763781,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2546451975602348,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.26011728578960364,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2385950667598812,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11984568073819063,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.23867357049413318,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_cellwise_gross_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 75.99300699300699,
+    "friedman_p": 8.738359571111086e-12,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.909090909090909,
+      "PFCM": 11.363636363636363,
+      "EWFCM": 5.636363636363637,
+      "ERFCM": 9.090909090909092,
+      "KFCM-G": 8.727272727272727,
+      "L1WMFCM": 6.363636363636363,
+      "NC-FCM": 8.090909090909092,
+      "TFCM": 7.7272727272727275,
+      "Win-EWFCM": 3.090909090909091,
+      "Win-ERFCM": 5.0,
+      "CellRFCM": 3.4545454545454546,
+      "CC-AFW-EFCM": 1.5454545454545454
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.32777954997534775,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.3965100151522302,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2970767059315352,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.35623244939240856,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.3438418506346567,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2805080412488955,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.3322965203880704,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.3297233510402124,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.21556466162446702,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.22446454175962077,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.20496902289605448,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_casewise_10_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 27.79720279720277,
+    "friedman_p": 0.0034770276209468032,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.0,
+      "PFCM": 7.181818181818182,
+      "EWFCM": 8.363636363636363,
+      "ERFCM": 7.090909090909091,
+      "KFCM-G": 6.636363636363637,
+      "L1WMFCM": 9.0,
+      "NC-FCM": 5.636363636363637,
+      "TFCM": 4.818181818181818,
+      "Win-EWFCM": 8.454545454545455,
+      "Win-ERFCM": 6.0,
+      "CellRFCM": 6.090909090909091,
+      "CC-AFW-EFCM": 2.727272727272727
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 6.0,
+        "p_raw": 0.013671875,
+        "p_holm": 0.08203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.10888211518698089,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.08203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.15405672860145045,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.021484375,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.20975945960502565,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.078125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1716254388704233,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.0615234375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.14170423509360744,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.021484375,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.17444460536608097,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 7.0,
+        "p_raw": 0.0185546875,
+        "p_holm": 0.08203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11898187347846106,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.08203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.07983667695452942,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.078125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1805654221840648,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 7.0,
+        "p_raw": 0.0185546875,
+        "p_holm": 0.08203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.08211864842581637,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 6.0,
+        "p_raw": 0.013671875,
+        "p_holm": 0.08203125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12698815611100864,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_mixed_same_scale_NMI": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 63.0,
+    "friedman_p": 2.5570638445415e-09,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.0,
+      "PFCM": 11.0,
+      "EWFCM": 8.272727272727273,
+      "ERFCM": 5.454545454545454,
+      "KFCM-G": 8.545454545454545,
+      "L1WMFCM": 8.636363636363637,
+      "NC-FCM": 7.7272727272727275,
+      "TFCM": 7.363636363636363,
+      "Win-EWFCM": 4.454545454545454,
+      "Win-ERFCM": 3.6363636363636362,
+      "CellRFCM": 3.727272727272727,
+      "CC-AFW-EFCM": 2.1818181818181817
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.2787381589293348,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "PFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.37843599477916023,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2820911879619041,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.24360265130335887,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.29797575531059745,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.3309933502168227,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2804106449858744,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "TFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.27982000950490593,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 9.0,
+        "p_raw": 0.0322265625,
+        "p_holm": 0.0322265625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.21312819377248146,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 2,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.18625836807975552,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.21221634505583103,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_all5_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 48.328671328671305,
+    "friedman_p": 1.2473406275466613e-06,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.181818181818182,
+      "PFCM": 9.090909090909092,
+      "EWFCM": 7.454545454545454,
+      "ERFCM": 5.2727272727272725,
+      "KFCM-G": 8.909090909090908,
+      "L1WMFCM": 9.0,
+      "NC-FCM": 7.090909090909091,
+      "TFCM": 6.909090909090909,
+      "Win-EWFCM": 6.545454545454546,
+      "Win-ERFCM": 2.727272727272727,
+      "CellRFCM": 5.818181818181818,
+      "CC-AFW-EFCM": 2.0
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.12881853075131458,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.17125525574385472,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.14101117043036376,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.08751381896222282,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1560501444767211,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.16577505715989324,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.14494815296979421,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13399937519776112,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12927809993131384,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.05568161837177507,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.015625,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12965526827165388,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_contam4_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 45.195804195804214,
+    "friedman_p": 4.482153117349144e-06,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.7272727272727275,
+      "PFCM": 9.363636363636363,
+      "EWFCM": 7.090909090909091,
+      "ERFCM": 5.818181818181818,
+      "KFCM-G": 8.636363636363637,
+      "L1WMFCM": 8.454545454545455,
+      "NC-FCM": 7.545454545454546,
+      "TFCM": 7.181818181818182,
+      "Win-EWFCM": 6.454545454545454,
+      "Win-ERFCM": 3.6363636363636362,
+      "CellRFCM": 5.636363636363637,
+      "CC-AFW-EFCM": 1.4545454545454546
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.14637596680665432,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1947795745973302,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.15351244167800127,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11665416436178852,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.16874072132740625,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.17625933461139764,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.15762285412708288,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1478513280520321,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1386184354031773,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.07923783855068513,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13921403121470763,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_clean_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 25.54350607805502,
+    "friedman_p": 0.007584300927110063,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.7727272727272725,
+      "PFCM": 6.454545454545454,
+      "EWFCM": 7.363636363636363,
+      "ERFCM": 3.8181818181818183,
+      "KFCM-G": 8.0,
+      "L1WMFCM": 9.272727272727273,
+      "NC-FCM": 6.409090909090909,
+      "TFCM": 6.7727272727272725,
+      "Win-EWFCM": 7.2272727272727275,
+      "Win-ERFCM": 3.3636363636363638,
+      "CellRFCM": 7.136363636363637,
+      "CC-AFW-EFCM": 5.409090909090909
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 28.0,
+        "p_raw": 0.7001953125,
+        "p_holm": 1.0,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.05858878652995578,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 0,
+          "loss_lt_rope": 5
+        }
+      },
+      "PFCM": {
+        "W_stat": 26.0,
+        "p_raw": 0.5771484375,
+        "p_holm": 1.0,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0771579803299529,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 0,
+          "loss_lt_rope": 5
+        }
+      },
+      "EWFCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.244140625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09100608543981367,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.2939453125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": -0.029047562636039807,
+        "W_T_L": {
+          "wins": 3,
+          "ties": 0,
+          "losses": 8
+        },
+        "ROPE_001": {
+          "win_gt_rope": 2,
+          "in_rope": 1,
+          "loss_lt_rope": 8
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 9.0,
+        "p_raw": 0.0322265625,
+        "p_holm": 0.2578125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.10528783707398076,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 3,
+          "loss_lt_rope": 1
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.0751953125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12383794735387556,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 4,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 19.0,
+        "p_raw": 0.240234375,
+        "p_holm": 0.82421875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0942493483406397,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 1,
+          "loss_lt_rope": 4
+        }
+      },
+      "TFCM": {
+        "W_stat": 18.0,
+        "p_raw": 0.2060546875,
+        "p_holm": 0.82421875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.07859156378067704,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 0,
+          "loss_lt_rope": 5
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 14.0,
+        "p_raw": 0.1015625,
+        "p_holm": 0.609375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09191675804385985,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 4
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 2,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 8.0,
+        "p_raw": 0.0244140625,
+        "p_holm": 0.244140625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": -0.03854326234386519,
+        "W_T_L": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 9
+        },
+        "ROPE_001": {
+          "win_gt_rope": 1,
+          "in_rope": 2,
+          "loss_lt_rope": 8
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 11.0,
+        "p_raw": 0.10546875,
+        "p_holm": 0.609375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09142021649943878,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 1,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 3,
+          "loss_lt_rope": 2
+        }
+      }
+    }
+  },
+  "dataset_cellwise_mod_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 49.3162583518931,
+    "friedman_p": 8.303975592671859e-07,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.318181818181818,
+      "PFCM": 8.454545454545455,
+      "EWFCM": 6.909090909090909,
+      "ERFCM": 3.227272727272727,
+      "KFCM-G": 10.045454545454545,
+      "L1WMFCM": 8.090909090909092,
+      "NC-FCM": 7.0,
+      "TFCM": 8.318181818181818,
+      "Win-EWFCM": 6.5,
+      "Win-ERFCM": 4.045454545454546,
+      "CellRFCM": 6.909090909090909,
+      "CC-AFW-EFCM": 2.1818181818181817
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1671881886428676,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.0205078125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.2090555061889159,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1667916598596063,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 12.0,
+        "p_raw": 0.0673828125,
+        "p_holm": 0.0673828125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.05041133014287444,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 1,
+          "loss_lt_rope": 3
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1997047817662618,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1889540813713226,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1836546825364538,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.18510427233548407,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 2.0,
+        "p_raw": 0.0029296875,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1619351360091921,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.05140089439473003,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 3,
+          "loss_lt_rope": 0
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.0068359375,
+        "p_holm": 0.0205078125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.17519389673550523,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_cellwise_gross_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 49.52273449920509,
+    "friedman_p": 7.625224013722005e-07,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 7.181818181818182,
+      "PFCM": 10.454545454545455,
+      "EWFCM": 5.636363636363637,
+      "ERFCM": 8.181818181818182,
+      "KFCM-G": 8.272727272727273,
+      "L1WMFCM": 6.7272727272727275,
+      "NC-FCM": 8.181818181818182,
+      "TFCM": 7.363636363636363,
+      "Win-EWFCM": 4.363636363636363,
+      "Win-ERFCM": 5.2727272727272725,
+      "CellRFCM": 4.590909090909091,
+      "CC-AFW-EFCM": 1.7727272727272727
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1795060552286065,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.23535779501473275,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1572026996581971,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.18917465103010656,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1812183202507141,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.17945761030199575,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.18830957073223828,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.013671875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.1829316052738143,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13228608247741555,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11122339819395685,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 4.0,
+        "p_raw": 0.013671875,
+        "p_holm": 0.01953125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13661471787525528,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 1,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      }
+    }
+  },
+  "dataset_casewise_10_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 19.05850556438794,
+    "friedman_p": 0.06005136700289236,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 5.954545454545454,
+      "PFCM": 6.545454545454546,
+      "EWFCM": 8.272727272727273,
+      "ERFCM": 7.090909090909091,
+      "KFCM-G": 7.2727272727272725,
+      "L1WMFCM": 8.090909090909092,
+      "NC-FCM": 5.7272727272727275,
+      "TFCM": 4.681818181818182,
+      "Win-EWFCM": 8.545454545454545,
+      "Win-ERFCM": 5.636363636363637,
+      "CellRFCM": 6.2727272727272725,
+      "CC-AFW-EFCM": 3.909090909090909
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 16.0,
+        "p_raw": 0.1474609375,
+        "p_holm": 0.7373046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.0834714322416346,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 0,
+          "loss_lt_rope": 3
+        }
+      },
+      "PFCM": {
+        "W_stat": 17.0,
+        "p_raw": 0.1748046875,
+        "p_holm": 0.7373046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11147621797440399,
+        "W_T_L": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 4
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 3,
+          "loss_lt_rope": 2
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.021484375,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13057884918581258,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.3359375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.10509016762086504,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 0,
+          "loss_lt_rope": 2
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.3359375,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12310241108755705,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 2,
+          "loss_lt_rope": 2
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 6.0,
+        "p_raw": 0.013671875,
+        "p_holm": 0.123046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12563228407196714,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 18.0,
+        "p_raw": 0.2060546875,
+        "p_holm": 0.7373046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.10296862606002379,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 1,
+          "loss_lt_rope": 4
+        }
+      },
+      "TFCM": {
+        "W_stat": 24.0,
+        "p_raw": 0.46484375,
+        "p_holm": 0.7373046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.06841587533072734,
+        "W_T_L": {
+          "wins": 6,
+          "ties": 0,
+          "losses": 5
+        },
+        "ROPE_001": {
+          "win_gt_rope": 6,
+          "in_rope": 1,
+          "loss_lt_rope": 4
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 5.0,
+        "p_raw": 0.009765625,
+        "p_holm": 0.09765625,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13862674285389534,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 16.0,
+        "p_raw": 0.1474609375,
+        "p_holm": 0.7373046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.05962275884995538,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 0,
+          "loss_lt_rope": 3
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 13.0,
+        "p_raw": 0.0830078125,
+        "p_holm": 0.498046875,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.11073010641843634,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 7,
+          "in_rope": 2,
+          "loss_lt_rope": 2
+        }
+      }
+    }
+  },
+  "dataset_mixed_same_scale_ACC": {
+    "N_datasets": 11,
+    "k_methods": 12,
+    "friedman_chi2": 44.14685314685312,
+    "friedman_p": 6.849335791107015e-06,
+    "nemenyi_q_005": 3.2680039244661407,
+    "nemenyi_CD_005": 5.024269199762276,
+    "avg_ranks": {
+      "FCM": 6.2727272727272725,
+      "PFCM": 10.181818181818182,
+      "EWFCM": 7.545454545454546,
+      "ERFCM": 5.454545454545454,
+      "KFCM-G": 8.363636363636363,
+      "L1WMFCM": 9.0,
+      "NC-FCM": 7.090909090909091,
+      "TFCM": 6.7272727272727275,
+      "Win-EWFCM": 5.636363636363637,
+      "Win-ERFCM": 5.2727272727272725,
+      "CellRFCM": 4.363636363636363,
+      "CC-AFW-EFCM": 2.090909090909091
+    },
+    "pairwise": {
+      "FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1553381911135087,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 2,
+          "loss_lt_rope": 0
+        }
+      },
+      "PFCM": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.22322877921126816,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "EWFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.15947655800838906,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "ERFCM": {
+        "W_stat": 3.0,
+        "p_raw": 0.0048828125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12194050865330802,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 9,
+          "in_rope": 1,
+          "loss_lt_rope": 1
+        }
+      },
+      "KFCM-G": {
+        "W_stat": 0.0,
+        "p_raw": 0.0009765625,
+        "p_holm": 0.0107421875,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.17093737220509178,
+        "W_T_L": {
+          "wins": 11,
+          "ties": 0,
+          "losses": 0
+        },
+        "ROPE_001": {
+          "win_gt_rope": 11,
+          "in_rope": 0,
+          "loss_lt_rope": 0
+        }
+      },
+      "L1WMFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": true,
+        "mean_gain": 0.21099336270030492,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "NC-FCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.15555853717961554,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "TFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.1549535592681028,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 1,
+          "loss_lt_rope": 0
+        }
+      },
+      "Win-EWFCM": {
+        "W_stat": 10.0,
+        "p_raw": 0.0419921875,
+        "p_holm": 0.064453125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.12162578027220619,
+        "W_T_L": {
+          "wins": 9,
+          "ties": 0,
+          "losses": 2
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 2,
+          "loss_lt_rope": 1
+        }
+      },
+      "Win-ERFCM": {
+        "W_stat": 1.0,
+        "p_raw": 0.001953125,
+        "p_holm": 0.017578125,
+        "wilcoxon_holm_sig_005": true,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.09470430276409832,
+        "W_T_L": {
+          "wins": 10,
+          "ties": 0,
+          "losses": 1
+        },
+        "ROPE_001": {
+          "win_gt_rope": 10,
+          "in_rope": 0,
+          "loss_lt_rope": 1
+        }
+      },
+      "CellRFCM": {
+        "W_stat": 9.0,
+        "p_raw": 0.0322265625,
+        "p_holm": 0.064453125,
+        "wilcoxon_holm_sig_005": false,
+        "nemenyi_sig_005": false,
+        "mean_gain": 0.13431740382963356,
+        "W_T_L": {
+          "wins": 8,
+          "ties": 0,
+          "losses": 3
+        },
+        "ROPE_001": {
+          "win_gt_rope": 8,
+          "in_rope": 1,
+          "loss_lt_rope": 2
+        }
+      }
+    }
+  }
+}

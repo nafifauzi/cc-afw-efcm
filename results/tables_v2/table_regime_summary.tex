@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Regime-averaged clustering performance (Mean ARI, NMI, and ACC across $N=11$ independent UCI test datasets, 20 runs per scenario: 5 contamination seeds $\times$ 4 init seeds; all 12 methods share identical Robust-Core seeding). Casewise reports both inliers-only and all-points ARI. \textbf{Bold}: best (including ties); \underline{underline}: second-best.}
+\label{tab:regime_summary}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{llcccccccccccc}
+\toprule
+Metric & Regime & FCM & PFCM & EWFCM & ERFCM & KFCM-G & L1WM & NC-FCM & TFCM & WinEW & WinER & CellR & CC-AFW \\
+\midrule
+\multirow{7}{*}{ARI} & Clean & 0.404 & 0.394 & 0.361 & \underline{0.485} & 0.335 & 0.298 & 0.353 & 0.369 & 0.364 & \textbf{0.501} & 0.356 & 0.448 \\
+ & Cellwise Mod (2.5--4 s.d.) & 0.215 & 0.177 & 0.218 & 0.340 & 0.173 & 0.187 & 0.194 & 0.190 & 0.213 & \underline{0.345} & 0.215 & \textbf{0.437} \\
+ & Cellwise Gross (8--12 s.d.) & 0.110 & 0.055 & 0.128 & 0.082 & 0.089 & 0.120 & 0.098 & 0.105 & 0.190 & \underline{0.211} & 0.202 & \textbf{0.381} \\
+ & Casewise 10\% (Inliers) & 0.381 & 0.354 & 0.276 & 0.309 & 0.333 & 0.308 & 0.358 & 0.407 & 0.297 & \underline{0.409} & 0.350 & \textbf{0.472} \\
+ & Mixed (Same-Scale Corr.) & 0.138 & 0.061 & 0.135 & 0.174 & 0.122 & 0.076 & 0.137 & 0.137 & 0.204 & \underline{0.225} & 0.195 & \textbf{0.374} \\
+ & Casewise 10\% (All pts) & 0.303 & 0.282 & 0.223 & 0.263 & 0.268 & 0.247 & 0.287 & 0.325 & 0.239 & \underline{0.343} & 0.280 & \textbf{0.379} \\
+\cmidrule{2-14}
+ & \textit{Overall Mean (5 Reg.)} & 0.250 & 0.208 & 0.224 & 0.278 & 0.210 & 0.198 & 0.228 & 0.242 & 0.254 & \underline{0.338} & 0.264 & \textbf{0.422} \\
+\midrule
+NMI & Overall Mean (5 Reg.) & 0.300 & 0.240 & 0.280 & 0.329 & 0.266 & 0.262 & 0.285 & 0.296 & 0.319 & \underline{0.388} & 0.326 & \textbf{0.505} \\
+ACC & Overall Mean (5 Reg.) & 0.503 & 0.460 & 0.491 & 0.544 & 0.476 & 0.466 & 0.487 & 0.498 & 0.502 & \underline{0.576} & 0.502 & \textbf{0.632} \\
+Med.\ ARI & Overall Mean (5 Reg.) & 0.251 & 0.213 & 0.222 & 0.279 & 0.209 & 0.199 & 0.226 & 0.241 & 0.252 & \underline{0.340} & 0.266 & \textbf{0.428} \\
+Time (ms) & Overall Mean & 369.2 & 438.4 & 348.9 & 2009.3 & 710.5 & 280.8 & 367.5 & 379.3 & 408.9 & 1670.6 & 1664.7 & 4930.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}

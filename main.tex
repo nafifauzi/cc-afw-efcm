@@ -1,0 +1,479 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Cellwise Correntropy Fuzzy $c$-Means with Marginal Normalization and Entropy-Regularized Adaptive Feature Weighting}}
+
+\author{
+  Anonymous Author(s)\thanks{Source code, cached benchmark datasets, and raw experimental logs are archived for double-blind review at \url{https://anonymous.4open.science/r/cc-afw-efcm-xxxx}.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fuzzy $c$-Means (FCM) and its feature-weighted variants lose accuracy when datasets combine cellwise outliers with uninformative attributes. Unbounded quadratic dispersions let a small fraction of extreme cells suppress informative feature weights, whereas casewise robust extensions discard intact coordinates whenever an observation carries isolated corrupted entries. We formulate \emph{Cellwise Correntropy-Driven Adaptive Feature-Weighted Entropy-Regularized Fuzzy $c$-Means} (\textbf{CC-AFW-EFCM}), pairing a coordinate-wise Welsch/correntropy loss with high-breakdown per-feature Median Absolute Deviation (MAD) scaling, unsupervised marginal correntropy normalization, and Shannon entropy penalties on fuzzy memberships and global feature weights. Using Fenchel--Legendre conjugacy, we derive closed-form multiplicative Half-Quadratic (HQ) block updates in $O(Tncd)$ time. Our analysis establishes monotone objective descent with limit-point stationarity, a bounded redescending coordinate score with conditional asymptotic cellwise isolation, a one-step feature-weight sensitivity bound incorporating data-dependent scale shifts, and exact conditions separating the vanishing-floor quadratic limit from fixed-floor collapse. Across 11 independent UCI benchmarks ($d$ up to 256) and five regimes against 11 fair baselines sharing identical initialization, CC-AFW-EFCM attains the highest overall mean Adjusted Rand Index (0.422 vs.\ 0.338 for winsorized ERFCM and 0.278 for ERFCM). It ranks first on all four contaminated regimes while trailing winsorized ERFCM (0.501) and ERFCM (0.485) on clean data (0.448). Dataset-level Friedman ($\chi^2 = 54.40$, $p = 9.98 \times 10^{-8}$) and Wilcoxon--Holm tests ($p_{\mathrm{Holm}} \le 0.0176$) confirm these gains across all 11 baselines.
+
+\medskip
+\noindent\textbf{Keywords:} Fuzzy $c$-means clustering; Cellwise outliers; Correntropy; Adaptive feature weighting; Entropy regularization; Half-Quadratic optimization.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+Multivariate tabular datasets often combine overlapping cluster boundaries, mixed feature scales, uninformative dimensions, and entry-level measurement errors. Building on Zadeh's fuzzy set theory \cite{zadeh1965fuzzy}, Bezdek et al.\ \cite{bezdek1984fcm} formulated Fuzzy $c$-Means (FCM) to assign continuous membership degrees via a power fuzzifier $u_{ik}^m$ and squared Euclidean distances. Because squared errors grow without bound and weight all attributes equally, classical FCM breaks down under isolated extreme cells and nuisance dimensions.
+
+Researchers have addressed robustness and variable weighting along three separate directions:
+
+\begin{enumerate}
+  \item \textbf{Casewise and cellwise robust fuzzy clustering:} Dav\'{e} \cite{dave1991characterization} introduced Noise Clustering (NC-FCM), assigning distant observations to a dedicated noise class. Krishnapuram and Keller \cite{krishnapuram1993possibilistic} and Pal et al.\ \cite{pal2005possibilistic} developed Possibilistic $c$-Means (PCM) and Possibilistic FCM (PFCM) using relaxed typicality degrees. Garc\'{i}a-Escudero and Gordaliza \cite{garciaescudero1999robustness} analyzed trimmed $k$-means, which achieves high breakdown by discarding an $\alpha$-fraction of extreme observations and underpins trimmed fuzzy clustering. Later studies refined casewise robustness through self-learning possibilistic fusion \cite{wu2022self}, double-suppressed Gustafson--Kessel updates \cite{yu2023double}, quantile-based time-series clustering \cite{lopezoriona2022quantile}, viewpoint-weighted kernel granules \cite{tang2023viewpoint}, exponential and Gaussian kernel metrics with per-variable widths \cite{wu2002alternative,simoes2023gaussian}, and Manhattan-distance weighted-median prototypes \cite{rustam2025fuzzy}. Yet Alqallaf et al.\ \cite{alqallaf2009propagation} proved that under independent cellwise contamination at rate $\varepsilon$, the share of rows containing at least one corrupted entry grows as $1 - (1-\varepsilon)^d$, causing casewise trimming and downweighting to fail in moderate or high dimension $d$. To handle entry-level anomalies, Rousseeuw and Van den Bossche \cite{rousseeuw2018detecting} proposed cellwise deviation detection (DDC), and Zaccaria et al.\ \cite{zaccaria2026robust} formulated cellwise-robust fuzzy clustering by flagging and imputing deviating cells inside the clustering loop.
+
+  \item \textbf{Adaptive feature-weighted and subspace fuzzy clustering:} Automated variable weighting suppresses nuisance coordinates. Huang et al.\ \cite{huang2005automated} introduced power-weighted $W$-$k$-means, Jing et al.\ \cite{jing2007entropy} proposed entropy-weighted crisp $k$-means for sparse subspaces, and Frigui and Nasraoui \cite{frigui2004unsupervised} together with Zhou and Chen \cite{zhou2011attribute} incorporated continuous attribute weighting and Shannon-entropy weight regularization into FCM. Recent works pair feature weighting with nonnegative latent factor completion for incomplete data \cite{song2022nonnegative}, monotone feature-weighted robust clustering for gene expression \cite{singh2023gene}, intra-cluster divergence weights \cite{wu2023adaptive}, tailored gene-expression dissimilarities \cite{ma2025dissimilarity}, PCA-embedded sparse FCM \cite{chen2023sparsity}, and adaptive subspace projections \cite{zhou2024weighted}.
+
+  \item \textbf{Entropy-regularized and sparse-membership fuzzy clustering:} Replacing Bezdek's power fuzzifier $u_{ik}^m$, Li and Mukaidono \cite{li1995maximum} and Miyamoto and Mukaidono \cite{miyamoto1997fuzzy} formulated maximum-entropy (entropy-regularized) FCM, producing smooth Boltzmann memberships without zero-distance division singularities. Recent studies explore unconstrained equivalent models \cite{nie2025unconstrained}, robust DTW-based entropy clustering \cite{durso2023robust}, intuitionistic distance-and-entropy metrics \cite{zhang2024distance}, and $L_0$-penalized sparse fuzzy memberships \cite{ferraro2025fuzzy}.
+\end{enumerate}
+
+\subsection{Research Gap and Positioning}
+Combining robust estimation with adaptive feature weighting exposes three coupled failure modes:
+
+\begin{itemize}
+  \item \textbf{Unbounded dispersion in feature weighting:} Entropy-weighted FCM formulations \cite{zhou2011attribute,song2022nonnegative,singh2023gene,wu2023adaptive,ma2025dissimilarity,zhou2024weighted} compute per-feature within-cluster dispersion from unbounded quadratic residuals. Extreme cellwise anomalies inflate an informative feature's dispersion, pushing its weight toward zero while shifting weight to uninformative dimensions.
+  \item \textbf{Casewise attenuation versus cellwise preservation:} Casewise robust algorithms \cite{dave1991characterization,garciaescudero1999robustness,pal2005possibilistic,wu2022self,chen2023sparsity,simoes2023gaussian,rustam2025fuzzy} sum errors across all $d$ coordinates into a scalar dissimilarity before attenuating an observation. Under cellwise contamination \cite{alqallaf2009propagation,zaccaria2026robust}, one corrupted cell downweights $(d-1)$ intact coordinates; unweighted summation lets correlated or same-scale nuisance attributes dilute cluster distances. Two-stage preprocessing pipelines based on MAD winsorization or cellwise flagging \cite{rousseeuw2018detecting} freeze clipping thresholds before clustering, leaving clipped gross outliers at large squared residuals ($3.5^2 = 12.25$) and leaving moderate (2.5--4 s.d.) impulses unattenuated.
+  \item \textbf{Scale heterogeneity, sparse-feature bias, and bandwidth coupling:} Bounded losses such as the Welsch/correntropy loss \cite{holland1977robust,liu2007correntropy} need coordinate-specific bandwidths when feature scales differ. Even after per-feature robust scaling, raw within-cluster correntropy dispersion rewards near-constant or zero-inflated coordinates (such as sparse image border pixels with near-zero dispersion and no class signal) and couples the kernel width $\kappa$ to the entropy temperatures $(\lambda,\gamma)$.
+\end{itemize}
+
+\paragraph{Positioning of Contributions.}
+Each mathematical building block in this study has established roots: the Welsch/correntropy loss \cite{holland1977robust,liu2007correntropy}, its multiplicative Half-Quadratic (HQ) variational representation \cite{geman1995nonlinear,nikolova2005analysis,he2011maximum}, maximum-entropy fuzzy memberships \cite{li1995maximum,miyamoto1997fuzzy}, entropy-regularized feature weights \cite{jing2007entropy,zhou2011attribute}, and MAD scaling \cite{hampel1986robust}. Our contribution in \textbf{CC-AFW-EFCM} (\emph{Cellwise Correntropy-Driven Adaptive Feature-Weighted Entropy-Regularized Fuzzy $c$-Means}) unifies these elements at the coordinate level through an unsupervised marginal correntropy normalizer $M_j$, defines the exact scope and limits of the resulting theory, and benchmarks the method against fair cellwise, winsorized, and entropy-regularized controls. We provide four concrete deliverables:
+
+\begin{enumerate}
+  \item \textbf{Marginally normalized cellwise correntropy objective:} A unified model pairing per-feature MAD bandwidth calibration, unsupervised marginal correntropy normalization $M_j$ (mitigating zero-inflated feature bias and decoupling bandwidth scale from entropy temperatures), and Shannon entropy regularization on $\mathbf{U}$ and $\mathbf{w}$.
+  \item \textbf{Closed-form multiplicative HQ solver:} An $O(Tncd)$ alternating algorithm derived via exact Fenchel--Legendre conjugacy (Lemma~\ref{lem:hq}) with aligned iterate superscripts, avoiding $O(n^2)$ Gram matrices, $O(cd^3)$ covariance inversions, and per-iteration sorting.
+  \item \textbf{Scoped theoretical guarantees:} Monotone objective descent with bounded iterates and limit-point stationarity (Theorem~\ref{thm:conv}), a bounded redescending coordinate score with conditional asymptotic cellwise isolation (Theorem~\ref{thm:robust}(a)), a one-step feature-weight sensitivity bound incorporating data-dependent shifts in $(\hat{s}_j, M_j)$ paired with empirical converged-weight audits (Theorem~\ref{thm:robust}(b)), and diagonal affine equivariance alongside the exact dichotomy between the vanishing-floor quadratic limit and fixed-floor collapse as $\kappa \to \infty$ (Proposition~\ref{prop:inv}).
+  \item \textbf{Expanded unbiased empirical validation:} A benchmark covering 11 independent UCI datasets ($d$ up to 256, including six naturally heavy-tailed datasets), 2 held-out UCI datasets plus a synthetic calibration benchmark for zero-leakage default selection, 11 fair baselines sharing identical Robust-Core seeding (including winsorized entropy-regularized Win-ERFCM to separate entropy memberships from Welsch loss), moderate and gross breakdown curves, equal-budget unsupervised Robust-Silhouette tuning, dataset-level statistical tests ($N=11$) with Nemenyi critical-difference and ROPE analyses, scale-matched ablations, and Bezdek fuzziness audits.
+\end{enumerate}
+
+% =============================================================================
+\section{Preliminaries and Clash-Free Notation}
+\label{sec:prelim}
+% =============================================================================
+
+Let $\mathbf{X} = [x_{ij}] \in \mathbb{R}^{n \times d}$ denote a data matrix of $n$ observations across $d$ real-valued features. For $c \in \{2,\dots,n-1\}$ clusters, $\mathbf{V} = [v_{kj}] \in \mathbb{R}^{c \times d}$ stores cluster prototypes, $\mathbf{U} = [u_{ik}] \in \mathcal{U}$ stores fuzzy memberships in the probabilistic simplex
+\begin{equation}
+  \mathcal{U} = \left\{ \mathbf{U} \in (0, 1)^{n \times c} \;\middle|\; \sum_{k=1}^{c} u_{ik} = 1, \;\forall i \in \{1,\dots,n\} \right\},
+  \label{eq:simplex}
+\end{equation}
+and $\mathbf{w} = (w_1,\dots,w_d)^\top \in \Delta^{d-1} = \{\mathbf{w} \in (0,1)^d \mid \sum_{j=1}^d w_j = 1\}$ holds global feature weights. We assign distinct symbols to all quantities: $\phi_{\mathrm{HQ}}(s)$ for the HQ convex dual potential, $\psi_j(r)$ for the coordinate loss score function, $M_j$ (with floor $\delta_M$) for marginal correntropy dispersion, $T$ and $T_{\max}$ for iteration counts, $\tau$ for convergence tolerance, $\nu$ for the simplex Lagrange multiplier, $\eta$ for the PFCM typicality exponent, and $\epsilon_{\mathrm{scale}}, \epsilon_{\mathrm{std}}$ for zero-scale guards.
+
+\paragraph{Feature-Weighted and Entropy-Regularized FCM.}
+Extending Bezdek's FCM \cite{bezdek1984fcm} and the crisp entropy-weighted $k$-means model of Jing et al.\ \cite{jing2007entropy}, Zhou and Chen \cite{zhou2011attribute} formulated Entropy-Weighted FCM (EWFCM) by adding Shannon entropy regularization on $\mathbf{w}$:
+\begin{equation}
+  \mathcal{J}_{\mathrm{EWFCM}}(\mathbf{U}, \mathbf{V}, \mathbf{w}) = \frac{1}{n}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik}^m \sum_{j=1}^{d} w_j (x_{ij} - v_{kj})^2 + \gamma \sum_{j=1}^{d} w_j \ln w_j.
+  \label{eq:ewfcm}
+\end{equation}
+Dividing the data term by $n$ keeps the within-cluster quadratic dispersion $D_j^{\mathrm{quad}} = \frac{1}{n}\sum_{i,k} u_{ik}^m (x_{ij} - v_{kj})^2$ on a consistent scale across sample sizes $n$; without $1/n$ normalization, fixed $\gamma$ collapses weights into one-hot vectors on larger datasets. Even with $1/n$ scaling, $D_j^{\mathrm{quad}}$ remains unbounded: one extreme cell in feature $j$ drives $D_j^{\mathrm{quad}} \to \infty$ and sends $w_j \propto \exp(-D_j^{\mathrm{quad}}/\gamma) \to 0$.
+
+In parallel, Li and Mukaidono \cite{li1995maximum} and Miyamoto and Mukaidono \cite{miyamoto1997fuzzy} replaced the fuzzifier $u_{ik}^m$ with linear memberships $u_{ik}$ regularized by $\frac{\lambda}{n}\sum_{i,k} u_{ik}\ln u_{ik}$ (ERFCM), producing smooth Boltzmann assignments. Meanwhile, the Welsch M-estimator \cite{holland1977robust} and correntropy-induced loss \cite{liu2007correntropy}, $\tilde{\rho}_{\sigma}(r) = 1 - \exp(-r^2/(2\sigma^2)) \in [0,1)$, approximate $r^2/(2\sigma^2)$ for small residuals and saturate at $1$ for large outliers. Prior kernel and correntropy fuzzy methods \cite{wu2002alternative,simoes2023gaussian} apply the Gaussian kernel to the aggregated vector norm $\|\mathbf{x}_i - \mathbf{v}_k\|_2^2$, retaining a casewise structure.
+
+% =============================================================================
+\section{Proposed Method: CC-AFW-EFCM}
+\label{sec:method}
+% =============================================================================
+
+\subsection{Per-Feature High-Breakdown Calibration and Marginal Normalization}
+For each feature $j \in \{1,\dots,d\}$, we compute the coordinate median $m_j = \operatorname{median}_{1 \le r \le n}(x_{rj})$ and consistency-corrected Median Absolute Deviation (MAD):
+\begin{equation}
+  \hat{s}_j^{\mathrm{MAD}} = 1.4826 \cdot \operatorname{median}_{1 \le i \le n} |x_{ij} - m_j|.
+  \label{eq:mad}
+\end{equation}
+The MAD scale estimator attains the maximal 50\% marginal breakdown point \cite{hampel1986robust}; this property applies to the marginal scale estimator alone, distinct from the breakdown of the full non-convex clustering estimator. On sparse or discrete attributes where over half the entries coincide ($\hat{s}_j^{\mathrm{MAD}} < \epsilon_{\mathrm{scale}} = 10^{-8}$), the scale falls back to the consistency-corrected interquartile range $\hat{s}_j^{\mathrm{IQR}} = (Q_{0.75,j} - Q_{0.25,j})/1.34898$, and then to the floored sample standard deviation ($\epsilon_{\mathrm{std}} = 10^{-6}$):
+\begin{equation}
+  \hat{s}_j = \begin{cases}
+    \hat{s}_j^{\mathrm{MAD}}, & \text{if } \hat{s}_j^{\mathrm{MAD}} \ge \epsilon_{\mathrm{scale}}, \\
+    \hat{s}_j^{\mathrm{IQR}}, & \text{else if } \hat{s}_j^{\mathrm{IQR}} \ge \epsilon_{\mathrm{scale}}, \\
+    \max(\hat{s}_j^{\mathrm{std}}, \epsilon_{\mathrm{std}}), & \text{otherwise.}
+  \end{cases}
+  \label{eq:robust_scale}
+\end{equation}
+Given a dimensionless bandwidth multiplier $\kappa > 0$, we set coordinate bandwidth $\sigma_j = \kappa \hat{s}_j > 0$ and define the raw cellwise Welsch/correntropy loss $\tilde{\rho}_{\sigma_j}(r) = 1 - \exp(-r^2/(2\sigma_j^2)) \in [0, 1)$.
+
+Placing unnormalized $\tilde{\rho}_{\sigma_j}$ inside a feature-weighted objective introduces two distortions: near-constant sparse coordinates produce tiny raw dispersion despite carrying zero class signal, and changing $\kappa$ scales $\tilde{\rho}_{\sigma_j}$ by $O(\kappa^{-2})$, entangling $\kappa$ with $(\lambda,\gamma)$. Before optimization starts, we therefore compute each coordinate's unsupervised \emph{marginal correntropy dispersion} around $m_j$:
+\begin{equation}
+  M_j^{\mathrm{raw}} = \frac{1}{n}\sum_{i=1}^{n} \tilde{\rho}_{\sigma_j}(x_{ij} - m_j), \qquad M_j = \max(M_j^{\mathrm{raw}}, \delta_M),
+  \label{eq:marginal_M}
+\end{equation}
+where $\delta_M > 0$ (default $\delta_M = 0.05$) prevents division by near-zero values on constant coordinates. The marginally normalized cellwise loss is
+\begin{equation}
+  \bar{\rho}_j(r) = \frac{\tilde{\rho}_{\sigma_j}(r)}{M_j} = \frac{1 - \exp\!\left(-r^2 / (2\sigma_j^2)\right)}{M_j} \in \left[0, \frac{1}{M_j}\right).
+  \label{eq:norm_loss}
+\end{equation}
+Whenever the raw marginal average exceeds the floor ($M_j^{\mathrm{raw}} > \delta_M$), setting all prototypes to the coordinate median $v_{kj} = m_j$ yields an exact normalized dispersion of $\frac{1}{n}\sum_{i=1}^n \bar{\rho}_j(x_{ij}-m_j) = 1$. Because $m_j$ approximates the exact Welsch M-location of feature $j$, an uninformative coordinate can fall slightly below $1$ at optimal prototypes, whereas multi-modal features with tight within-cluster spread achieve dispersions well below $1$ and receive higher adaptive weight.
+
+\subsection{Unified Objective and Multiplicative Half-Quadratic Solver}
+With $(\sigma_j, M_j)_{j=1}^d$ fixed before optimization, CC-AFW-EFCM minimizes
+\begin{equation}
+  \mathcal{J}(\mathbf{U}, \mathbf{V}, \mathbf{w}) = \frac{1}{n}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik} \sum_{j=1}^{d} w_j \bar{\rho}_j(x_{ij} - v_{kj}) + \frac{\lambda}{n}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik}\ln u_{ik} + \gamma \sum_{j=1}^{d} w_j \ln w_j,
+  \label{eq:objective}
+\end{equation}
+subject to $\mathbf{U} \in \mathcal{U}$ and $\mathbf{w} \in \Delta^{d-1}$, where $\lambda > 0$ controls membership fuzziness and $\gamma > 0$ controls feature-weight smoothness.
+
+Because $\bar{\rho}_j(x_{ij}-v_{kj})$ is non-convex in $v_{kj}$, differentiation yields an implicit fixed-point equation. Following multiplicative Half-Quadratic (HQ) theory \cite{geman1995nonlinear,nikolova2005analysis,he2011maximum}, we linearize the exponential term via Fenchel--Legendre conjugacy.
+
+\begin{lemma}[Multiplicative Half-Quadratic Variational Identity]
+\label{lem:hq}
+Define the convex function $f(z) = e^{-z} - 1$ for $z \ge 0$, so that $\varphi(z) = 1 - e^{-z} = -f(z)$. For $y = -s \in [-1, 0)$, the Legendre--Fenchel conjugate of $f$ is
+\[
+  f^*(-s) = \sup_{z \ge 0} \left\{ -s z - (e^{-z} - 1) \right\} = s \ln s - s + 1 =: \phi_{\mathrm{HQ}}(s), \qquad s \in (0, 1],
+\]
+attained at $z = -\ln s$. By Fenchel--Moreau biconjugacy ($f(z) = \sup_{s \in (0,1]} \{-sz - \phi_{\mathrm{HQ}}(s)\}$), negating both sides yields
+\begin{equation}
+  \varphi(z) = 1 - e^{-z} = \min_{s \in (0, 1]} \left\{ s z + \phi_{\mathrm{HQ}}(s) \right\}, \qquad s^*(z) = e^{-z}.
+  \label{eq:hq_lemma}
+\end{equation}
+\end{lemma}
+
+Substituting \eqref{eq:hq_lemma} with $z_{ikj} = (x_{ij} - v_{kj})^2/(2\sigma_j^2)$ into \eqref{eq:objective} introduces the auxiliary cellwise reliability tensor $\mathbf{S} = [s_{ikj}] \in (0,1]^{n \times c \times d}$ and defines the augmented HQ objective:
+\begin{equation}
+  \tilde{\mathcal{J}}(\mathbf{U}, \mathbf{V}, \mathbf{w}, \mathbf{S}) = \frac{1}{n}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik}\sum_{j=1}^{d} \frac{w_j}{M_j}\left[ s_{ikj}\frac{(x_{ij}-v_{kj})^2}{2\sigma_j^2} + \phi_{\mathrm{HQ}}(s_{ikj}) \right] + \frac{\lambda}{n}\sum_{i,k} u_{ik}\ln u_{ik} + \gamma\sum_{j=1}^{d} w_j \ln w_j.
+  \label{eq:hq_obj}
+\end{equation}
+By Lemma~\ref{lem:hq}, $\mathcal{J}(\mathbf{U}, \mathbf{V}, \mathbf{w}) = \min_{\mathbf{S} \in (0,1]^{n\times c\times d}} \tilde{\mathcal{J}}(\mathbf{U}, \mathbf{V}, \mathbf{w}, \mathbf{S})$. Minimizing over each block in turn at iteration $t = 0, 1, \dots, T_{\max}-1$ yields closed-form updates in aligned superscript order:
+
+\begin{enumerate}
+  \item \textbf{Cellwise reliability ($\mathbf{S}$-step on $\tilde{\mathcal{J}}$ given $\mathbf{V}^{(t)}$):}
+  \begin{equation}
+    s_{ikj}^{(t+1)} = \exp\!\left(-\frac{(x_{ij} - v_{kj}^{(t)})^2}{2\sigma_j^2}\right) \in (0, 1].
+    \label{eq:update_S}
+  \end{equation}
+
+  \item \textbf{Prototype ($\mathbf{V}$-step on $\tilde{\mathcal{J}}$ given $\mathbf{U}^{(t)}, \mathbf{S}^{(t+1)}$):} Setting $\partial \tilde{\mathcal{J}}/\partial v_{kj} = 0$ cancels the positive factor $w_j/(M_j\sigma_j^2)$ and gives the unique convex quadratic minimizer
+  \begin{equation}
+    v_{kj}^{(t+1)} = \frac{\sum_{i=1}^{n} u_{ik}^{(t)} s_{ikj}^{(t+1)} x_{ij}}{\sum_{i=1}^{n} u_{ik}^{(t)} s_{ikj}^{(t+1)}}.
+    \label{eq:update_V}
+  \end{equation}
+
+  \item \textbf{Feature-weight ($\mathbf{w}$-step on $\mathcal{J}$ given $\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}$):} Evaluating $\bar{\ell}_{ikj}^{(t+1)} = \bar{\rho}_j(x_{ij} - v_{kj}^{(t+1)})$ and bounded normalized coordinate dispersions
+  \begin{equation}
+    \bar{D}_j^{(t+1)} = \frac{1}{n}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik}^{(t)} \bar{\ell}_{ikj}^{(t+1)} \in \left[0, \frac{1}{M_j}\right),
+    \label{eq:update_D}
+  \end{equation}
+  and solving $\frac{\partial}{\partial w_j}[\sum_l w_l \bar{D}_l^{(t+1)} + \gamma \sum_l w_l \ln w_l + \nu(\sum_l w_l - 1)] = 0$ gives the unique minimizer on $\Delta^{d-1}$:
+  \begin{equation}
+    w_j^{(t+1)} = \frac{\exp(-\bar{D}_j^{(t+1)} / \gamma)}{\sum_{l=1}^{d} \exp(-\bar{D}_l^{(t+1)} / \gamma)}.
+    \label{eq:update_w}
+  \end{equation}
+
+  \item \textbf{Membership ($\mathbf{U}$-step on $\mathcal{J}$ given $\mathbf{V}^{(t+1)}, \mathbf{w}^{(t+1)}$):} With weighted cellwise distances $\bar{d}_{ik}^{(t+1)} = \sum_{j=1}^{d} w_j^{(t+1)} \bar{\ell}_{ikj}^{(t+1)}$, minimizing the convex Lagrangian over $\mathcal{U}$ gives
+  \begin{equation}
+    u_{ik}^{(t+1)} = \frac{\exp(-\bar{d}_{ik}^{(t+1)} / \lambda)}{\sum_{h=1}^{c} \exp(-\bar{d}_{ih}^{(t+1)} / \lambda)}.
+    \label{eq:update_U}
+  \end{equation}
+\end{enumerate}
+
+\paragraph{Initialization and Implementation Details.}
+Non-convex redescending losses can trap prototypes that start on extreme anomalies. We initialize $\mathbf{V}^{(0)}$ via \emph{Robust-Core $k$-means++}: we standardize each entry as $z_{ij} = (x_{ij}-m_j)/\hat{s}_j$, compute the row-wise median absolute deviation score $a_i = \operatorname{median}_{1 \le j \le d} |z_{ij}|$, retain the core subset with $a_i \le Q_{q_{\mathrm{core}}}(a)$ ($q_{\mathrm{core}}=0.85$), and run $k$-means++ seeding on clipped standardized core coordinates $\mathrm{clip}(z_{ij}, -4, 4)$ before copying the selected raw observations $\mathbf{x}_i$ as $\mathbf{V}^{(0)}$. To eliminate seeding advantage in Section~\ref{sec:exp}, \emph{all 12 compared methods receive the exact same Robust-Core initializations} on each run, and our ablation includes a standard $k$-means++ control. Algorithm~\ref{alg:ccafw} executes Eqs.~\eqref{eq:update_S}--\eqref{eq:update_U} in exact superscript order and halts when $|\mathcal{J}^{(t+1)} - \mathcal{J}^{(t)}| \le \tau (1 + |\mathcal{J}^{(t)}|)$ ($\tau = 10^{-6}$).
+
+\begin{algorithm}[t]
+\caption{CC-AFW-EFCM via Half-Quadratic Block Optimization}
+\label{alg:ccafw}
+\KwIn{Data $\mathbf{X} \in \mathbb{R}^{n \times d}$, clusters $c$, temperatures $(\lambda, \gamma)$, bandwidth multiplier $\kappa$, floor $\delta_M$, tolerance $\tau = 10^{-6}$, max iterations $T_{\max} = 200$.}
+\KwOut{Memberships $\mathbf{U}$, prototypes $\mathbf{V}$, feature weights $\mathbf{w}$.}
+Compute $m_j$, robust scale $\hat{s}_j$ via \eqref{eq:mad}--\eqref{eq:robust_scale}, $\sigma_j = \kappa \hat{s}_j$, and $M_j$ via \eqref{eq:marginal_M}\;
+Initialize $\mathbf{V}^{(0)}$ via Robust-Core $k$-means++ and set $\mathbf{w}^{(0)} = (\frac{1}{d},\dots,\frac{1}{d})^\top$\;
+Compute initial $\mathbf{U}^{(0)}$ from $(\mathbf{V}^{(0)}, \mathbf{w}^{(0)})$ via \eqref{eq:update_U}\;
+\For{$t = 0, 1, \dots, T_{\max}-1$}{
+  \For{$k = 1, \dots, c$}{
+    Compute $s_{ikj}^{(t+1)} = \exp(-(x_{ij}-v_{kj}^{(t)})^2/(2\sigma_j^2))$ via \eqref{eq:update_S}\;
+    Update prototype $v_{kj}^{(t+1)}$ via \eqref{eq:update_V} using $u_{ik}^{(t)}$ and $s_{ikj}^{(t+1)}$\;
+  }
+  Evaluate $\bar{\ell}_{ikj}^{(t+1)} = \bar{\rho}_j(x_{ij} - v_{kj}^{(t+1)})$ and accumulate $\bar{D}_j^{(t+1)}$ via \eqref{eq:update_D}\;
+  Update feature weights $\mathbf{w}^{(t+1)}$ via \eqref{eq:update_w} (log-sum-exp stabilized)\;
+  Update fuzzy memberships $\mathbf{U}^{(t+1)}$ via \eqref{eq:update_U} using $\bar{\ell}_{ikj}^{(t+1)}$ and $\mathbf{w}^{(t+1)}$\;
+  \If{$|\mathcal{J}^{(t+1)} - \mathcal{J}^{(t)}| \le \tau \left(1 + |\mathcal{J}^{(t)}|\right)$}{\textbf{break}\;}
+}
+\Return $(\mathbf{U}, \mathbf{V}, \mathbf{w})$.
+\end{algorithm}
+
+\subsection{Computational and Memory Complexity}
+Precomputing $m_j, \hat{s}_j, M_j$ takes $O(nd)$ time via linear-time selection. Each iteration evaluates $s_{ikj}$ and $\bar{\ell}_{ikj}$ across $(n, c, d)$, requiring $O(ncd)$ floating-point operations per iteration and $O(Tncd)$ time across $T$ iterations. Our reference Python solver caches per-cluster loss slices $\bar{\ell}_{ikj}$ between the $\mathbf{w}$-step and $\mathbf{U}$-step ($O(ncd)$ memory) to avoid recomputing exponentials; a two-pass streaming schedule over $k = 1,\dots,c$ lowers peak auxiliary memory to $O(nd + nc + cd)$ at the cost of one extra exponential pass. Asymptotic $O(Tncd)$ time matches classical FCM \cite{bezdek1984fcm} and avoids $O(n^2)$ kernel matrices \cite{simoes2023gaussian}, $O(cd^3)$ covariance inversions \cite{yu2023double,zaccaria2026robust}, and iterative sorting (the L1WMFCM baseline pre-sorts each feature once in $O(dn\log n)$ before $O(Tncd)$ weighted-median sweeps \cite{rustam2025fuzzy}). Because each iteration computes two exponentials per $(i,k,j)$ entry, CC-AFW-EFCM carries a larger constant factor than quadratic Euclidean inner products, quantified in Section~\ref{sec:results}.
+
+\subsection{Theoretical Properties}
+\label{sec:theory}
+
+\begin{theorem}[Monotone Objective Descent and Limit-Point Stationarity]
+\label{thm:conv}
+For fixed $\lambda > 0$, $\gamma > 0$, $\sigma_j > 0$, and $M_j \ge \delta_M > 0$, the alternating sequence $\{(\mathbf{U}^{(t)}, \mathbf{V}^{(t)}, \mathbf{w}^{(t)})\}_{t=0}^\infty$ produced by \eqref{eq:update_S}--\eqref{eq:update_U} satisfies:
+\begin{enumerate}
+  \item \textbf{Monotone objective descent:} $\mathcal{J}(\mathbf{U}^{(t+1)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t+1)}) \le \mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t)}, \mathbf{w}^{(t)})$ for all $t \ge 0$, converging to a finite limit $\mathcal{J}^* \ge -\lambda \ln c - \gamma \ln d$.
+  \item \textbf{Bounded iterates and stationarity:} All iterates remain in a compact interior subset of $\mathcal{U} \times [\min_i x_{ij}, \max_i x_{ij}]^{c \times d} \times \Delta^{d-1}$, and each accumulation point is a stationary point of $\mathcal{J}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:hq}, $\mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t)}, \mathbf{w}^{(t)}) = \tilde{\mathcal{J}}(\mathbf{U}^{(t)}, \mathbf{V}^{(t)}, \mathbf{w}^{(t)}, \mathbf{S}^{(t+1)})$ via \eqref{eq:update_S}. Because $\tilde{\mathcal{J}}$ is quadratic and strictly convex in $\mathbf{V}$ for fixed $(\mathbf{U}^{(t)}, \mathbf{w}^{(t)}, \mathbf{S}^{(t+1)})$ (with denominator $\sum_i u_{ik}^{(t)} s_{ikj}^{(t+1)} > 0$), update \eqref{eq:update_V} yields
+\[
+  \tilde{\mathcal{J}}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t)}, \mathbf{S}^{(t+1)}) \le \tilde{\mathcal{J}}(\mathbf{U}^{(t)}, \mathbf{V}^{(t)}, \mathbf{w}^{(t)}, \mathbf{S}^{(t+1)}).
+\]
+Applying the variational bound $\mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t)}) = \min_{\mathbf{S}} \tilde{\mathcal{J}}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t)}, \mathbf{S}) \le \tilde{\mathcal{J}}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t)}, \mathbf{S}^{(t+1)})$ returns to the exact objective $\mathcal{J}$. Next, $\mathbf{w} \mapsto \mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w})$ and $\mathbf{U} \mapsto \mathcal{J}(\mathbf{U}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t+1)})$ are strictly convex on $\Delta^{d-1}$ and $\mathcal{U}$ because $\gamma > 0$ and $\lambda > 0$, so updates \eqref{eq:update_w} and \eqref{eq:update_U} achieve the unique block minimizers of $\mathcal{J}$:
+\begin{equation}
+  \mathcal{J}(\mathbf{U}^{(t+1)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t+1)}) \le \mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t+1)}) \le \mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t+1)}, \mathbf{w}^{(t)}) \le \mathcal{J}(\mathbf{U}^{(t)}, \mathbf{V}^{(t)}, \mathbf{w}^{(t)}).
+  \label{eq:descent_chain}
+\end{equation}
+Since $\bar{\rho}_j \ge 0$, $\sum_{k=1}^c u_{ik}\ln u_{ik} \ge -\ln c$, and $\sum_{j=1}^d w_j\ln w_j \ge -\ln d$, $\mathcal{J}$ is bounded below by $-\lambda\ln c - \gamma\ln d$, so $\{\mathcal{J}^{(t)}\}$ converges. For part (2), Eq.~\eqref{eq:update_V} expresses each $v_{kj}^{(t)}$ as a convex combination of $\{x_{1j},\dots,x_{nj}\}$, keeping $\mathbf{V}^{(t)}$ inside a compact box. Because $\bar{\ell}_{ikj} \in [0, 1/M_{\min})$ with $M_{\min} = \min_j M_j \ge \delta_M > 0$, both $\bar{D}_j^{(t)}$ and $\bar{d}_{ik}^{(t)}$ stay bounded, keeping $u_{ik}^{(t)} \ge [1+(c-1)e^{1/(\lambda M_{\min})}]^{-1} > 0$ and $w_j^{(t)} \ge [1+(d-1)e^{1/(\gamma M_{\min})}]^{-1} > 0$. The iterates stay in a compact interior region where $\mathcal{J}$ is real-analytic and each block update is continuous with a unique minimizer; by Zangwill's convergence theorem (noting that real-analyticity implies the Kurdyka--\L{}ojasiewicz property on this compact set), each accumulation point is a stationary point of $\mathcal{J}$. Non-convexity implies convergence to a stationary point rather than a guaranteed global minimum.
+\end{proof}
+
+\begin{theorem}[Bounded Redescending Coordinate Score, Conditional Cellwise Isolation, and One-Step Weight Sensitivity]
+\label{thm:robust}
+Consider CC-AFW-EFCM with fixed $\sigma_j > 0$, $M_j \ge \delta_M > 0$, $\lambda > 0$, and $\gamma > 0$.
+\begin{enumerate}
+  \item[(a)] \textbf{Bounded redescending score and conditional asymptotic isolation:} The coordinate loss score function $\psi_j(r) = \partial \bar{\rho}_j(r)/\partial r = \frac{r}{M_j\sigma_j^2}\exp(-r^2/(2\sigma_j^2))$ satisfies
+  \begin{equation}
+    \sup_{r \in \mathbb{R}} |\psi_j(r)| = \frac{1}{M_j \sigma_j \sqrt{e}} < \infty \qquad \text{and} \qquad \lim_{|r| \to \infty} \psi_j(r) = 0.
+    \label{eq:score}
+  \end{equation}
+  If a corrupted entry $x_{ij}$ diverges from all cluster prototypes in coordinate $j$ (that is, $|x_{ij} - v_{kj}|/\sigma_j \to \infty$ for all $k \in \{1,\dots,c\}$), then $s_{ikj} \to 0$ and $\bar{\rho}_j(x_{ij}-v_{kj}) = M_j^{-1} - o(1)$ for all $k$. The additive constant $w_j/M_j$ cancels from the softmax membership update \eqref{eq:update_U}:
+  \begin{equation}
+    u_{ik} \longrightarrow \frac{\exp\!\left(-\frac{1}{\lambda}\sum_{l \ne j} w_l \bar{\rho}_l(x_{il} - v_{kl})\right)}{\sum_{h=1}^{c} \exp\!\left(-\frac{1}{\lambda}\sum_{l \ne j} w_l \bar{\rho}_l(x_{il} - v_{hl})\right)},
+    \label{eq:cond_isolation}
+  \end{equation}
+  isolating $u_{ik}$ and all uncorrupted prototype coordinates $\{v_{kl}\}_{l \ne j}$ from $x_{ij}$ in the limit.
+
+  \item[(b)] \textbf{One-step perturbation bound for the $\mathbf{w}$-update:} Fix $(\mathbf{U}, \mathbf{V})$. Let $\mathbf{X}'$ result from corrupting at most $\lfloor \varepsilon n \rfloor$ entries in each feature $j$ of $\mathbf{X}$ ($\varepsilon \in [0, 0.5)$), inducing perturbed scales $(\sigma'_j, M'_j)$ and normalized losses $\bar{\rho}'_j$. Define the inlier-loss shift envelope $\zeta_j = \sup_{r \in \mathbb{R}} |\bar{\rho}'_j(r) - \bar{\rho}_j(r)|$ and $M_{\min}^{\mathrm{eff}} = \min_j \min(M_j, M'_j) \ge \delta_M$. Then the one-step dispersion shift and feature-weight ratio satisfy
+  \begin{equation}
+    |\bar{D}'_j - \bar{D}_j| \le (1-\varepsilon)\zeta_j + \frac{\varepsilon}{M_{\min}^{\mathrm{eff}}} =: \Delta_j, \qquad
+    \exp\!\left(-\frac{2\Delta_{\max}}{\gamma}\right) \le \frac{w'_j}{w_j} \le \exp\!\left(\frac{2\Delta_{\max}}{\gamma}\right),
+    \label{eq:weight_bound}
+  \end{equation}
+  where $\Delta_{\max} = \max_j \Delta_j$. Under fixed scales ($\sigma'_j = \sigma_j, M'_j = M_j$), $\zeta_j = 0$ and $\Delta_{\max} = \varepsilon / M_{\min}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), differentiating $\psi_j(r)$ yields $\psi'_j(r) = \frac{1}{M_j\sigma_j^2}(1 - r^2/\sigma_j^2)\exp(-r^2/(2\sigma_j^2)) = 0$ at $|r| = \sigma_j$, giving supremum $(M_j\sigma_j\sqrt{e})^{-1}$ and $\lim_{|r|\to\infty}\psi_j(r)=0$. For conditional isolation, although $\partial s_{ikl}/\partial x_{ij} = 0$ for $l \ne j$, a finite outlier $x_{ij}$ still enters $\bar{d}_{ik}$ and couples into $u_{ik}$ and $v_{kl}$. Once $|x_{ij} - v_{kj}|/\sigma_j \to \infty$ for all $k$, $\bar{\rho}_j(x_{ij}-v_{kj}) = M_j^{-1} - o(1)$ across all $k$; factoring $\exp(-w_j/(\lambda M_j))$ out of numerator and denominator in \eqref{eq:update_U} produces \eqref{eq:cond_isolation}.
+
+For (b), let $\mathcal{C}_j$ denote the corrupted index set in feature $j$ with $|\mathcal{C}_j| \le \varepsilon n$. Using $\sum_{k=1}^c u_{ik} = 1$, $\bar{\rho}_j, \bar{\rho}'_j \in [0, 1/M_{\min}^{\mathrm{eff}})$, and $|\bar{\rho}'_j(r) - \bar{\rho}_j(r)| \le \zeta_j$ for $i \notin \mathcal{C}_j$:
+\[
+  |\bar{D}'_j - \bar{D}_j| \le \frac{1}{n}\sum_{i \notin \mathcal{C}_j}\sum_{k=1}^c u_{ik} |\bar{\rho}'_j(x_{ij}-v_{kj}) - \bar{\rho}_j(x_{ij}-v_{kj})| + \frac{1}{n}\sum_{i \in \mathcal{C}_j}\sum_{k=1}^c u_{ik} |\bar{\rho}'_j(x'_{ij}-v_{kj}) - \bar{\rho}_j(x_{ij}-v_{kj})| \le (1-\varepsilon)\zeta_j + \frac{\varepsilon}{M_{\min}^{\mathrm{eff}}}.
+\]
+From \eqref{eq:update_w}, $w'_j / w_j = \exp(-(\bar{D}'_j - \bar{D}_j)/\gamma) \cdot [\sum_l e^{-\bar{D}_l/\gamma} / \sum_l e^{-\bar{D}'_l/\gamma}]$. Since $-\Delta_{\max} \le \bar{D}'_l - \bar{D}_l \le \Delta_{\max}$ for all $l$, each denominator term shifts by at most $e^{\pm \Delta_{\max}/\gamma}$, yielding \eqref{eq:weight_bound}.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:robust}]
+Three boundaries define this result. First, $\psi_j$ in \eqref{eq:score} is the coordinate loss score function; deriving the Hampel influence function \cite{hampel1986robust} of the coupled fixed-point estimator $(\mathbf{V},\mathbf{w})$ requires differentiating both \eqref{eq:update_V} and \eqref{eq:update_U} together with the inverse Hessian. Second, cellwise isolation holds when $|x_{ij}-v_{kj}|/\sigma_j \gg 1$ for all $k$; moderate outliers near one prototype still influence $u_{ik}$. Third, Eq.~\eqref{eq:weight_bound} gives a \emph{one-step} sensitivity bound at fixed $(\mathbf{U},\mathbf{V})$ rather than a converged-estimator stability theorem, and its log-bound $2\Delta_{\max}/\gamma$ is loose (ranging from $4.88$ to $87.59$ across our 11 datasets at $\varepsilon=0.10$, Table~\ref{tab:weight_audit}). Its role is qualitative: unlike quadratic EWFCM where $w'_j/w_j \to 0$ as $|x'_{i^*j}| \to \infty$, bounded losses keep weight ratios positive for arbitrary outlier magnitudes. Practical stability at convergence must be checked empirically via $\max_j |\ln(w_j^{\mathrm{contam}}/w_j^{\mathrm{clean}})|$.
+\end{remark}
+
+\begin{proposition}[Diagonal Affine Equivariance and Large-Bandwidth Dichotomy]
+\label{prop:inv}
+\begin{enumerate}
+  \item[(a)] \textbf{Diagonal affine equivariance (non-degenerate branch):} Under any invertible coordinate transformation $\tilde{x}_{ij} = a_j x_{ij} + b_j$ ($a_j \ne 0, b_j \in \mathbb{R}$), provided rescaling does not cross the fallback thresholds $\epsilon_{\mathrm{scale}}, \epsilon_{\mathrm{std}}$ in \eqref{eq:robust_scale}, we obtain $\hat{s}_j(\tilde{\mathbf{X}}) = |a_j|\hat{s}_j(\mathbf{X})$, $m_j(\tilde{\mathbf{X}}) = a_j m_j(\mathbf{X}) + b_j$, $M_j(\tilde{\mathbf{X}}) = M_j(\mathbf{X})$, and $\bar{\rho}_j(\tilde{x}_{ij} - \tilde{v}_{kj}) = \bar{\rho}_j(x_{ij} - v_{kj})$ for $\tilde{v}_{kj} = a_j v_{kj} + b_j$. The HQ iterates $(\mathbf{U}^{(t)}, \mathbf{w}^{(t)})$ remain invariant whenever $\mathbf{V}^{(0)}$ is affine-equivariant.
+  \item[(b)] \textbf{Large-bandwidth behavior ($\kappa \to \infty$):} Assume finite second moments with $\sum_{r=1}^n (x_{rj} - m_j)^2 > 0$.
+  \begin{enumerate}
+    \item[(i)] \emph{Vanishing floor ($\delta_M(\kappa) = o(\kappa^{-2})$):} For large $\kappa$, $M_j^{\mathrm{raw}}(\kappa) = \frac{1}{2\kappa^2\hat{s}_j^2}\left(\frac{1}{n}\sum_{r=1}^n (x_{rj}-m_j)^2\right) + O(\kappa^{-4}) > \delta_M(\kappa)$, leaving the floor inactive and giving
+    \begin{equation}
+      \lim_{\kappa \to \infty} \bar{\rho}_j(x_{ij} - v_{kj}) = \frac{(x_{ij} - v_{kj})^2}{\frac{1}{n}\sum_{r=1}^{n} (x_{rj} - m_j)^2}.
+      \label{eq:prop_limit}
+    \end{equation}
+    This limit recovers entropy-regularized feature-weighted FCM normalized by each feature's \emph{median-centered mean squared deviation} rather than mean-centered sample variance.
+    \item[(ii)] \emph{Fixed positive floor ($\delta_M > 0$ constant):} Since $M_j^{\mathrm{raw}}(\kappa) = O(\kappa^{-2}) \to 0$, for any fixed dataset the floor $M_j = \delta_M$ binds for large $\kappa$ (for standard normal data with $\delta_M = 0.05$, $M_j^{\mathrm{raw}}(\kappa) = 1 - (1+\kappa^{-2})^{-1/2}$ drops below $0.05$ at $\kappa \approx 3.05$). Once the floor binds, $\bar{\rho}_j(r) = \tilde{\rho}_{\kappa\hat{s}_j}(r)/\delta_M \to 0$, the data term in \eqref{eq:objective} vanishes, and $(\mathbf{U}, \mathbf{w})$ collapse to uniform distributions $(1/c,\dots,1/c)$ and $(1/d,\dots,1/d)$.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (a) follows from the homogeneity of MAD, IQR, and standard deviation under $|a_j| > 0$ within a single branch of \eqref{eq:robust_scale}, leaving $(x_{ij}-v_{kj})^2/(2\kappa^2\hat{s}_j^2)$ unchanged. For (b)(i), expanding $1 - e^{-z} = z + O(z^2)$ cancels $(2\kappa^2\hat{s}_j^2)^{-1}$ between numerator and $M_j^{\mathrm{raw}}(\kappa)$ once $M_j^{\mathrm{raw}}(\kappa) > \delta_M(\kappa)$, yielding \eqref{eq:prop_limit}. For (b)(ii), $\tilde{\rho}_{\kappa\hat{s}_j}(r) \le r^2/(2\kappa^2\hat{s}_j^2)$ forces $M_j^{\mathrm{raw}}(\kappa) \le \delta_M$ for large $\kappa$; then $\bar{\rho}_j(r) \le r^2/(2\kappa^2\hat{s}_j^2\delta_M) \to 0$, leaving only the two Shannon entropy penalties whose unique minimizers are uniform.
+\end{proof}
+
+\subsection{Partition Fuzziness Diagnostics}
+Small entropy temperatures $\lambda$ can push Boltzmann memberships \eqref{eq:update_U} toward hard assignments. We audit partition softness via Bezdek's Partition Coefficient ($\mathrm{PC}$) and Normalized Partition Entropy ($\mathrm{PE}_{\mathrm{norm}}$) \cite{bezdek1984fcm}:
+\begin{equation}
+  \mathrm{PC}(\mathbf{U}) = \frac{1}{n}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik}^2 \in \left[\frac{1}{c}, 1\right], \qquad
+  \mathrm{PE}_{\mathrm{norm}}(\mathbf{U}) = -\frac{1}{n\ln c}\sum_{i=1}^{n}\sum_{k=1}^{c} u_{ik}\ln u_{ik} \in [0, 1].
+  \label{eq:fuzziness}
+\end{equation}
+Values near $(\mathrm{PC}=1, \mathrm{PE}_{\mathrm{norm}}=0)$ indicate near-crisp memberships; intermediate values reflect soft fuzzy overlap.
+
+% =============================================================================
+\section{Experimental Setup}
+\label{sec:exp}
+% =============================================================================
+
+\subsection{Datasets: Held-Out Calibration and Independent Benchmarks}
+To prevent hyperparameter leakage onto test datasets and ensure statistical power for dataset-level tests, we collected 13 real-world UCI datasets (Table~\ref{tab:datasets}). Two datasets (\texttt{Iris}, \texttt{Seeds}) plus a 50-dimensional synthetic mixture (\texttt{SynthCal50}: $n=300, d=50, c=5$, comprising 30 signal features, 10 sparse zero-inflated features, and 10 Gaussian noise features) serve as a held-out calibration suite excluded from all evaluation tables. The remaining $N=11$ independent real datasets span sample sizes $n \in [178, 2310]$, dimensions $d \in [5, 256]$ (including high-dimensional pixel grids \texttt{Semeion} at $d=256$ and trajectories \texttt{Libras} at $d=90$), cluster counts $c \in [2, 15]$, strong class imbalance (\texttt{Ecoli}, imbalance ratio $71.50$), and six naturally heavy-tailed datasets containing real extreme cells ($|z_{\mathrm{MAD}}| > 4$): \texttt{Glass} (7.2\%), \texttt{NewThyroid} (6.3\%), \texttt{Segment} (3.4\%), \texttt{OptDigits} (3.2\%), \texttt{Ionosphere} (2.8\%), and \texttt{WDBC} (2.2\%). We drop zero-variance columns and standardize features to zero mean and unit variance prior to contamination.
+
+\input{results/tables_v2/table_datasets.tex}
+
+\subsection{Fair Baselines and Shared Initialization}
+All 12 algorithms share the exact same Robust-Core $k$-means++ initial prototypes $\mathbf{V}^{(0)}$ on each run. Eleven baselines span classical, casewise-robust, feature-weighted, entropy-regularized, winsorized, and cellwise-robust families:
+\begin{enumerate}
+  \item \textbf{FCM} \cite{bezdek1984fcm}: Classical squared-Euclidean FCM ($m=2.0$).
+  \item \textbf{PFCM} \cite{pal2005possibilistic}: Debugged Possibilistic FCM ($m=2.0, \eta=2.0$) warm-started from FCM with median intra-cluster scale $\gamma_k$ and balanced typicality weight ($a=5.0, b=0.5, b_{\mathrm{eff}} = b/\max(c^2, 2)$) to prevent coincident-cluster collapse on clean data.
+  \item \textbf{EWFCM} \cite{zhou2011attribute}: Fair $n$-normalized Entropy-Weighted FCM ($m=2.0, \gamma = 0.50$) using Eq.~\eqref{eq:ewfcm} with MAD- and cluster-scaled temperature $\gamma_{\mathrm{eff}} = \gamma \cdot \operatorname{median}(\hat{s}_j^2) / c^{m-1}$.
+  \item \textbf{ERFCM} \cite{li1995maximum,miyamoto1997fuzzy}: Scale-robust Entropy-Regularized FCM using MAD-calibrated temperature $\lambda_{\mathrm{er}} = 0.05 \sum_{j=1}^d (\hat{s}_j)^2$ instead of outlier-inflated sample variance.
+  \item \textbf{KFCM-G} \cite{simoes2023gaussian}: Gaussian Kernel FCM (renamed from GKFCM to avoid confusion with Gustafson--Kessel clustering) using per-variable MAD widths $\sigma_j = 1.5\hat{s}_j$ inside a casewise Gaussian kernel.
+  \item \textbf{L1WMFCM} \cite{rustam2025fuzzy}: Manhattan-distance FCM ($m=2.0$) with weighted-median prototypes pre-sorted once per feature in $O(dn\log n)$.
+  \item \textbf{NC-FCM} \cite{dave1991characterization}: Noise Clustering FCM ($m=2.0$) with a $(c+1)$-th noise cluster at squared distance $\delta_{\mathrm{NC}}^2 = 2 \cdot \operatorname{median}_i \min_k \|\mathbf{x}_i - \mathbf{v}_k^{(0)}\|_2^2$.
+  \item \textbf{TFCM} \cite{garciaescudero1999robustness}: Trimmed FCM ($m=2.0$) trimming the $\alpha=0.10$ fraction of observations with largest weighted reconstruction error at each prototype update.
+  \item \textbf{Win-EWFCM}: Detect-then-cluster baseline inspired by cellwise truncation \cite{rousseeuw2018detecting}, applying coordinate-wise MAD winsorization at $m_j \pm 3.5\hat{s}_j$ (including clipped initial centers) followed by fair $n$-normalized EWFCM.
+  \item \textbf{Win-ERFCM}: Entropy-regularized detect-then-cluster control applying the exact same $m_j \pm 3.5\hat{s}_j$ MAD winsorization followed by MAD-calibrated ERFCM ($\lambda_{\mathrm{er}} = 0.05\sum_j \hat{s}_j^2$). Including Win-ERFCM separates the effect of Shannon-entropy memberships (which prevent high-dimensional $m=2$ collapse) from the effect of coordinate-wise Welsch loss and feature weighting.
+  \item \textbf{CellRFCM}: Diagonal Huber cellwise-weighted FCM ($m=2.0, c_{\mathrm{cell}}=2.5$) motivated by the cellwise-outlier fuzzy clustering paradigm of Zaccaria et al.\ \cite{zaccaria2026robust}. It applies per-feature MAD Huber IRLS weights $W_{ikj} = \min(1, c_{\mathrm{cell}}\hat{s}_j / |x_{ij}-v_{kj}|)$ during prototype updates and sums per-coordinate Huber losses in membership updates (note: this is an unbounded diagonal Huber M-estimator rather than Zaccaria et al.'s full covariance-imputation model, chosen to remain tractable at $d=256$).
+\end{enumerate}
+
+\subsection{Contamination Regimes, Hyperparameter Protocol, and Evaluation Metrics}
+We evaluate five regimes across 20 runs per scenario (20 initialization seeds on Clean; 5 independent contamination realizations $\times$ 4 initialization seeds on contaminated regimes):
+\begin{itemize}
+  \item \textbf{Clean:} Standardized UCI datasets retaining all naturally occurring extreme cells.
+  \item \textbf{Cellwise Moderate (2.5--4 s.d.):} 10\% of all $(i,j)$ entries replaced by $\pm U(2.5, 4.0)$ impulses, testing moderate corruption where $\pm 3.5$-MAD clipping leaves errors intact.
+  \item \textbf{Cellwise Gross (8--12 s.d.):} 10\% of all entries replaced by $\pm U(8.0, 12.0)$ impulses.
+  \item \textbf{Casewise 10\%:} 10\% of entire rows replaced by $\pm U(8.0, 12.0)$ vectors; we report both inliers-only ARI and all-points ARI to avoid cross-regime metric mismatch.
+  \item \textbf{Mixed Same-Scale Correlated:} Appends $d_{\mathrm{noise}} = \max(5, \min(\lfloor d/2 \rfloor, 60))$ AR(1)-correlated ($\rho = 0.5$) Gaussian nuisance features with unit variance ($\sigma = 1.0$, matching real feature scale), then replaces 10\% of all cells across the combined matrix by $\pm U(3.0, 8.0)$ impulses.
+\end{itemize}
+Breakdown sweeps vary cellwise contamination rate $\varepsilon \in \{0\%, 5\%, 10\%, 20\%, 30\%\}$ for both moderate and gross magnitudes across four benchmarks (\texttt{Wine}, \texttt{WDBC}, \texttt{Dermatology}, \texttt{OptDigits}; 5 contamination seeds $\times$ 2 initialization seeds per rate).
+
+\paragraph{Zero-Leakage Calibration and Equal-Budget Unsupervised Tuning.}
+We selected CC-AFW-EFCM's universal defaults on the three held-out calibration datasets (\texttt{Iris}, \texttt{Seeds}, \texttt{SynthCal50}) across four regimes over a 27-point grid: $\lambda \in \{0.03, 0.05, 0.08\}$, $\gamma \in \{0.15, 0.25, 0.40\}$, and $\kappa \in \{1.00, 1.25, 1.50\}$. The grid selected $\lambda = 0.08$, $\gamma = 0.40$, and $\kappa = 1.00$ (mean calibration ARI $0.744$; note that this point lies on the grid boundary), with $\delta_M = 0.05$ and $q_{\mathrm{core}} = 0.85$. To test whether fixed defaults handicap baselines, we also ran an equal-budget \emph{unsupervised internal-validity tuning} experiment on all 11 test datasets (Clean and Mixed regimes, 1 contamination seed $\times$ 5 init seeds). Each of the seven tunable methods searched a 4-point grid chosen via a MAD-winsorized ($\pm 3.5$) Silhouette score without label access: EWFCM and Win-EWFCM over $\gamma \in \{0.15, 0.30, 0.50, 1.00\}$; ERFCM and Win-ERFCM over $\lambda_{\mathrm{scale}} \in \{0.02, 0.05, 0.10, 0.20\}$; KFCM-G over $\kappa \in \{0.75, 1.00, 1.50, 2.00\}$; CellRFCM over $c_{\mathrm{cell}} \in \{1.5, 2.0, 2.5, 3.5\}$; and CC-AFW-EFCM over four fixed tuples $(\lambda,\gamma,\kappa) \in \{(0.03,0.25,1.25), (0.03,0.25,1.50), (0.05,0.25,1.50), (0.05,0.40,1.25)\}$.
+
+\paragraph{Metrics, Statistics, and Environment.}
+We obtain crisp cluster labels via $\hat{y}_i = \arg\max_k u_{ik}$ and score Adjusted Rand Index (ARI) \cite{hubert1985comparing}, Normalized Mutual Information (NMI) \cite{vinh2009information}, and optimal-permutation Clustering Accuracy (ACC). Following Dem\v{s}ar \cite{demsar2006statistical} and Benavoli et al.\ \cite{benavoli2016should}, non-parametric inference treats the $N=11$ \emph{independent datasets} (5-regime dataset means using Casewise Inliers ARI) as sample units via the Friedman test \cite{friedman1937use}, Nemenyi critical-difference ($\mathrm{CD}_{0.05}$) diagrams, exact two-sided pairwise Wilcoxon signed-rank tests \cite{wilcoxon1945individual} with Holm--Bonferroni adjustment, and Region of Practical Equivalence (ROPE $\pm 0.01$ ARI) win/equivalence/loss counts. All experiments ran in Python 3.12.7 with NumPy 2.4.6 on a 12-core Intel64 Windows 11 workstation (main benchmarks parallelized across 12 workers; synthetic scaling benchmarks single-threaded).
+
+% =============================================================================
+\section{Experimental Results}
+\label{sec:results}
+% =============================================================================
+
+\subsection{Main Multi-Regime Benchmark Performance}
+Table~\ref{tab:regime_summary} reports regime-averaged scores across all 12 methods on the 11 independent UCI benchmarks, Table~\ref{tab:per_dataset_ari} gives per-dataset 5-regime means alongside CC-AFW-EFCM runtimes and iteration counts, and Figure~\ref{fig:dist_breakdown} displays dataset-level ARI boxplots and gross/moderate breakdown curves.
+
+\input{results/tables_v2/table_regime_summary.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{results/figures_v2/fig1_distributions_and_breakdown.pdf}
+  \caption{(a) Distribution of 5-regime dataset-level mean ARI ($N=11$ independent UCI datasets) across all 12 compared methods. (b) Gross ($8\text{--}12$ s.d.) and (c) Moderate ($2.5\text{--}4$ s.d.) cellwise breakdown curves over contamination rate $\varepsilon \in [0\%, 30\%]$ averaged across Wine, WDBC, Dermatology, and OptDigits.}
+  \label{fig:dist_breakdown}
+\end{figure*}
+
+Four empirical findings stand out:
+\begin{enumerate}
+  \item \textbf{Clean-data efficiency trade-off and the role of entropy memberships:} Adding the Win-ERFCM control isolates the high-dimensional $m=2$ collapse effect. On clean high-dimensional benchmarks, $m=2$ methods lose cluster separation (\texttt{OptDigits}: FCM $0.158$, Win-EWFCM $0.228$, CellRFCM $0.081$; \texttt{Semeion}: $0.118\text{--}0.126$; \texttt{Libras}: $0.128\text{--}0.144$), whereas Shannon-entropy methods retain strong structure (Win-ERFCM: \texttt{OptDigits} $0.598$, \texttt{Semeion} $0.372$, \texttt{Libras} $0.310$; ERFCM: $0.513, 0.374, 0.310$; CC-AFW-EFCM: $0.494, 0.357, 0.272$). Across all 11 clean datasets, Win-ERFCM ranks first ($0.501$), ERFCM ranks second ($0.485$), and CC-AFW-EFCM ranks third ($0.448$, winning 3 of 11 against Win-ERFCM, 2 of 11 against ERFCM, and 6 of 11 against FCM at $0.404$). Debugged PFCM reaches $0.394$ on clean data, close to FCM. Redescending Welsch robustness thus incurs a clear clean-data efficiency cost against quadratic entropy-regularized clustering.
+  \item \textbf{Moderate and gross cellwise contamination:} Under moderate $2.5\text{--}4$ s.d.\ cellwise replacement, hard $\pm 3.5$-MAD winsorization leaves errors inside the clipping window: Win-ERFCM drops from $0.501$ to $0.345$ (ERFCM $0.340$, CellRFCM $0.215$, Win-EWFCM $0.213$), whereas CC-AFW-EFCM holds $0.437$ ($+0.092$ over Win-ERFCM). Under gross $8\text{--}12$ s.d.\ impulses, Win-ERFCM falls to $0.211$ because clipped gross entries still carry squared residual $3.5^2 = 12.25$, while CellRFCM scores $0.202$ due to its unbounded linear Huber membership distance. CC-AFW-EFCM reaches $0.381$ ($1.81\times$ Win-ERFCM, $1.89\times$ CellRFCM).
+  \item \textbf{Casewise and same-scale correlated mixed regimes:} Under 10\% casewise contamination, CC-AFW-EFCM leads on both inliers-only ($0.472$ vs.\ Win-ERFCM $0.409$ and TFCM $0.407$) and all-points ($0.379$ vs.\ Win-ERFCM $0.343$ and TFCM $0.325$) ARI. Inliers-only ARI can exceed clean ARI because excluding 10\% of rows shifts the evaluated subset, confirming why all-points ARI belongs alongside it. Under Mixed Same-Scale Correlated noise ($\rho=0.5, \sigma=1.0$), CC-AFW-EFCM achieves $0.374$ against Win-ERFCM ($0.225$, $+0.149$ gain), Win-EWFCM ($0.204$), and CellRFCM ($0.195$). Across all five regimes, CC-AFW-EFCM leads in Mean ARI ($0.422$ vs.\ Win-ERFCM $0.338$), Median ARI ($0.428$ vs.\ $0.340$), NMI ($0.505$ vs.\ $0.388$), and ACC ($0.632$ vs.\ $0.576$).
+  \item \textbf{Per-dataset recovery, run variance, and breakdown limits:} In Table~\ref{tab:per_dataset_ari}, CC-AFW-EFCM ranks first on 9 of 11 datasets (including $d=256$ \texttt{Semeion} at $0.230$ and $d=90$ \texttt{Libras} at $0.270$), second on naturally heavy-tailed \texttt{Glass} ($0.160$ vs.\ Win-EWFCM $0.169$), and trails on \texttt{Ionosphere} ($0.080$ vs.\ Win-EWFCM $0.162$), where radial class geometry challenges centroid prototypes. Because the redescending objective is non-convex, CC-AFW-EFCM exhibits larger run-to-run dispersion (overall mean std $0.063$, IQR $0.084$) than FCM ($0.026 / 0.029$), CellRFCM ($0.029 / 0.042$), or Win-ERFCM ($0.042 / 0.051$), though its median ARI ($0.428$) tracks its mean ($0.422$). Figure~\ref{fig:dist_breakdown}(b--c) maps the practical breakdown boundary: under moderate impulses, CC-AFW-EFCM stays at $0.526$ even at $\varepsilon=30\%$ (vs.\ Win-ERFCM $0.210$ and FCM $0.183$); under gross impulses, CC-AFW-EFCM maintains $0.566$ at $\varepsilon=10\%$ (vs.\ CellRFCM $0.321$, Win-ERFCM $0.294$) and $0.366$ at $\varepsilon=20\%$ (vs.\ CellRFCM $0.253$, Win-ERFCM $0.151$), before breaking down at $\varepsilon=30\%$ ($0.118$ vs.\ CellRFCM $0.108$, Win-ERFCM $0.045$).
+\end{enumerate}
+
+\input{results/tables_v2/table_per_dataset_ari.tex}
+
+\paragraph{Equal-Budget Unsupervised Tuning.}
+When each tunable method picks its parameters per dataset from its 4-point grid using MAD-winsorized Silhouette (zero label access), the same trade-off holds: on Clean, Win-ERFCM ($0.499$) and ERFCM ($0.484$) edge out CC-AFW-EFCM ($0.470$), followed by Win-EWFCM ($0.408$), EWFCM ($0.392$), CellRFCM ($0.374$), and KFCM-G ($0.339$); on Mixed Same-Scale Correlated noise, CC-AFW-EFCM reaches $0.389$ against Win-ERFCM ($0.200$), Win-EWFCM ($0.196$), CellRFCM ($0.184$), ERFCM ($0.173$), KFCM-G ($0.125$), and EWFCM ($0.114$).
+
+\subsection{Dataset-Level Non-Parametric Statistical Analysis}
+Table~\ref{tab:stats} and Figure~\ref{fig:cd} present dataset-level hypothesis tests on the $N=11$ independent dataset means from Table~\ref{tab:per_dataset_ari}; all ranks and $p$-values reproduce from Table~\ref{tab:per_dataset_ari}.
+
+\input{results/tables_v2/table_stats.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{results/figures_v2/fig2_cd_diagram.pdf}
+  \caption{Nemenyi critical-difference diagrams ($k=12$ methods, $N=11$ independent datasets, $\mathrm{CD}_{0.05} = 5.02$) for (a) all five regimes combined and (b) the four contaminated regimes. Horizontal bars connect methods whose mean ranks lie within $\mathrm{CD}_{0.05}$.}
+  \label{fig:cd}
+\end{figure}
+
+Across all five regimes, the Friedman test rejects equal performance ($\chi^2 = 54.40, p = 9.98 \times 10^{-8}$), ranking CC-AFW-EFCM first ($1.91$), ahead of Win-ERFCM ($2.64$), CellRFCM ($5.00$), ERFCM ($5.45$), and Win-EWFCM ($5.82$). Exact two-sided pairwise Wilcoxon signed-rank tests with Holm--Bonferroni correction show statistically significant improvements over all 11 baselines ($p_{\mathrm{Holm}} \le 0.0176$), including Win-ERFCM ($\Delta\mathrm{ARI} = +0.084$, ROPE $10/0/1$, $p_{\mathrm{raw}} = 0.0029$, $p_{\mathrm{Holm}} = 0.0176$). Under the conservative all-pairs Nemenyi test ($\mathrm{CD}_{0.05} = 5.02$), CC-AFW-EFCM separates from 7 of 11 baselines (NC-FCM, TFCM, FCM, EWFCM, L1WMFCM, PFCM, KFCM-G) on both the All-5 and Contaminated-4 aggregations ($\chi^2 = 52.22, p = 2.49 \times 10^{-7}$, rank $1.73$, $p_{\mathrm{Holm}} \le 0.0156$ against all 11 baselines), while the four strongest competitors (Win-ERFCM, CellRFCM, ERFCM, Win-EWFCM) remain inside the Nemenyi top clique at $N=11$. On the Clean regime alone ($\chi^2 = 30.96, p = 1.12 \times 10^{-3}$), Win-ERFCM ($3.55$) and ERFCM ($3.59$) outrank CC-AFW-EFCM ($5.55$).
+
+\subsection{Empirical Audit of Theorems 1 and 2(b), and Runtime Scaling}
+Across all $1{,}100$ main CC-AFW-EFCM runs, we logged $\mathcal{J}^{(t+1)} - \mathcal{J}^{(t)}$ at every iteration: \textbf{0 of 1,100 runs} exceeded tolerance $10^{-12}$, with a maximum observed floating-point increase of $0.000 \times 10^{0}$. Figure~\ref{fig:conv_weights}(a) plots per-iteration drops $\mathcal{J}^{(t)} - \mathcal{J}^{(t+1)}$ on a log scale across four datasets, verifying monotone descent without hiding small ascents.
+
+Table~\ref{tab:weight_audit} and Figure~\ref{fig:conv_weights}(b) audit Theorem~\ref{thm:robust}(b) under 10\% Cellwise Gross contamination. As Remark~1 warns, the one-step log-bound $2\Delta_{\max}/\gamma$ is loose (mean $6.00$ fixed-scale; $46.89$ incorporating data-dependent shifts in $\hat{s}_j$ and $M_j$, where $M_j$ shifts by $23.2\%$ on average). Notice that the empirical converged log-ratio $\max_j |\ln(w_j^{\mathrm{contam}}/w_j^{\mathrm{clean}})|$ \emph{exceeds} the idealized fixed-scale one-step bound on three datasets (\texttt{Wine}: $2.989 > 2.09$; \texttt{WDBC}: $3.802 > 1.80$; \texttt{NewThyroid}: $2.127 > 1.84$) while staying well below the data-dependent bound ($6.33, 4.93, 4.88$) on all 11 datasets. That gap illustrates why ignoring data-dependent shifts in $(\hat{s}_j, M_j)$ and iterate movement $(\mathbf{U}, \mathbf{V})$ invalidates fixed-scale one-step bounds as converged stability certificates. Across all 11 datasets, CC-AFW-EFCM keeps the converged log-ratio to mean $2.772$, versus $17.213$ for fair $n$-normalized EWFCM (which collapses corrupted feature weights by over $21$ log-units on 7 of 11 datasets). Normalized weight entropy averages $H(\mathbf{w})/\ln d = 0.931$ (avoiding one-hot collapse), and under Mixed Same-Scale Correlated noise CC-AFW-EFCM assigns $1.74\times$ higher mean weight to informative features than to same-scale correlated nuisance features (exceeding $1.0\times$ on 10 of 11 datasets, with \texttt{NewThyroid} at $0.75\times$ as the lone exception).
+
+\input{results/tables_v2/table_weight_audit.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{results/figures_v2/fig3_convergence_and_weights.pdf}
+  \caption{(a) Log-scale per-iteration objective drops $\mathcal{J}^{(t)} - \mathcal{J}^{(t+1)}$ verifying monotone descent (0 violations $> 10^{-12}$ in 1,100 runs). (b) Converged empirical weight log-ratio $\max_j |\ln(w_j^{\mathrm{contam}}/w_j^{\mathrm{clean}})|$ under 10\% gross cellwise noise vs.\ fair $n$-normalized EWFCM. Single-threaded synthetic runtime scaling with (c) sample size $n$ ($d=30, c=5$) and (d) dimension $d$ ($n=500, c=5$).}
+  \label{fig:conv_weights}
+\end{figure*}
+
+Figure~\ref{fig:conv_weights}(c--d) plots single-threaded synthetic scaling. CC-AFW-EFCM scales linearly in $n$ ($14.1\text{ ms}$ at $n=250$ to $782.0\text{ ms}$ at $n=4000$, faster than CellRFCM at $2017.9\text{ ms}$) and linearly in $d$ ($47.9\text{ ms}$ at $d=10$ to $463.0\text{ ms}$ at $d=250$, versus CellRFCM $522.9\text{ ms}$ and FCM $346.1\text{ ms}$). On the 12-worker real benchmark (Tables~\ref{tab:regime_summary}--\ref{tab:per_dataset_ari}), CC-AFW-EFCM averages $42.1$ iterations and $4930.2\text{ ms}$ per run (vs.\ $369.2\text{ ms}$ for FCM and $1670.6\text{ ms}$ for Win-ERFCM), an overhead concentrated in 10-cluster high-dimensional \texttt{Semeion} ($34.8\text{ s}$) and \texttt{OptDigits} ($13.3\text{ s}$) under BLAS contention; smaller datasets finish in milliseconds (\texttt{Wine} $29.4\text{ ms}$, \texttt{NewThyroid} $60.7\text{ ms}$, \texttt{WDBC} $118.7\text{ ms}$).
+
+\subsection{Scale-Matched Ablation, Fuzziness Audit, and Sensitivity}
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} test each design component across all 11 test datasets. To separate removing $M_j$ from temperature mismatch, we include both \texttt{w/o Marginal Norm (raw)} and \texttt{w/o Marginal Norm (matched)}, which rescales $(\lambda,\gamma)$ by each dataset's median $M_j$.
+
+\input{results/tables_v2/table_ablation.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{results/figures_v2/fig4_ablation.pdf}
+  \caption{Controlled ablation study across $N=11$ test datasets (4 regimes, 10 runs each), including scale-matched marginal normalization and standard vs.\ Robust-Core FCM initialization controls.}
+  \label{fig:ablation}
+\end{figure}
+
+Each component contributes measurable accuracy:
+\begin{itemize}
+  \item \textbf{Cellwise vs.\ casewise correntropy:} Replacing cellwise $\bar{\rho}_j$ with casewise scalar correntropy drops 4-regime ARI from $0.404$ to $0.221$ ($0.053$ under gross cellwise noise).
+  \item \textbf{Bounded loss vs.\ quadratic:} Switching to quadratic residuals raises clean ARI ($0.442 \to 0.470$, mirroring ERFCM's clean advantage) but collapses gross cellwise ARI to $0.086$ (4-regime mean $0.271$).
+  \item \textbf{Marginal normalization ($M_j$):} Even after matching $(\lambda,\gamma)$ scales, removing $M_j$ reduces 4-regime ARI from $0.404$ to $0.361$ ($0.309$ without scale matching). Per-dataset Clean ARI improves or ties on 10 of 11 datasets with $M_j$ (9 of 11 across all 4 regimes), led by sparse or heavy-tailed benchmarks: \texttt{OptDigits} ($0.491$ vs.\ $0.180$), \texttt{NewThyroid} ($0.448$ vs.\ $0.357$), \texttt{Semeion} ($0.350$ vs.\ $0.320$), and \texttt{WDBC} ($0.805$ vs.\ $0.787$).
+  \item \textbf{Global vs.\ cluster-specific feature weights:} Removing feature weights lowers Mixed Correlated ARI ($0.362 \to 0.311$) and Gross ARI ($0.373 \to 0.329$). Cluster-specific weights $w_{kj}$ overfit under corruption ($0.215$).
+  \item \textbf{Initialization control:} Giving FCM Robust-Core seeding produces the same 4-regime ARI as standard $k$-means++ ($0.217$ vs.\ $0.217$). Removing Robust-Core seeding from CC-AFW-EFCM yields $0.400$ overall (affecting Gross noise most: $0.373 \to 0.344$), confirming that the objective drives the gain rather than seeding alone.
+\end{itemize}
+
+\paragraph{Partition Fuzziness Audit.}
+Table~\ref{tab:fuzziness} evaluates whether CC-AFW-EFCM retains fuzzy partitions or degenerates into crisp assignments. At $\lambda = 0.03$, memberships turn near-crisp on all four datasets ($\mathrm{PC} \ge 0.90, \mathrm{PE}_{\mathrm{norm}} \le 0.08$). At the held-out default $\lambda = 0.08$, multi-cluster benchmarks preserve soft overlap (\texttt{OptDigits}: $\mathrm{PC}=0.47, \mathrm{PE}_{\mathrm{norm}}=0.50$, whereas FCM collapses to uniform $\mathrm{PC}=0.10, \mathrm{PE}_{\mathrm{norm}}=1.00$ with ARI $0.125$; \texttt{Dermatology}: $\mathrm{PC}=0.82, \mathrm{PE}_{\mathrm{norm}}=0.16$). Well-separated low-$c$ benchmarks (\texttt{Wine}, \texttt{WDBC}) stay sharp at $\lambda = 0.08$ ($\mathrm{PC}=0.98, \mathrm{PE}_{\mathrm{norm}}=0.04$), and raising $\lambda$ to $0.20\text{--}0.30$ restores soft boundaries ($\mathrm{PC}=0.80\text{--}0.89, \mathrm{PE}_{\mathrm{norm}}=0.28\text{--}0.32$) while maintaining ARI ($0.788\text{--}0.792$). Conversely, setting $\lambda \ge 0.12$ on 10-cluster \texttt{OptDigits} oversmooths memberships toward uniform ($\mathrm{PC}=0.11$), showing that suitable $\lambda$ decreases with $c$.
+
+\input{results/tables_v2/table_fuzziness.tex}
+
+\paragraph{Hyperparameter Sensitivity and Verification of Proposition~\ref{prop:inv}(b).}
+Figure~\ref{fig:sens} sweeps all five design parameters ($\lambda, \gamma, \kappa, \delta_M, q_{\mathrm{core}}$) with $\pm 1\text{ s.d.}$ shaded bands across four datasets (\texttt{Wine}, \texttt{WDBC}, \texttt{Dermatology}, \texttt{OptDigits}) under Mixed Same-Scale Correlated noise (10 runs per point, seed set distinct from Table~\ref{tab:regime_summary}). Mean ARI holds steady across $\lambda \in [0.005, 0.08]$ (peaking at $0.617$ at $\lambda = 0.08$, declining to $0.494$ at $\lambda = 0.20$) and across $\gamma \in [0.25, 1.00]$ ($0.573\text{--}0.642$), while small $\gamma \le 0.10$ induces near-one-hot weights ($0.352\text{--}0.410$). Auxiliary constants $\delta_M \in [0.005, 0.10]$ (mean ARI $0.617\text{--}0.619$) and $q_{\mathrm{core}} \in [0.75, 1.00]$ ($0.596\text{--}0.630$) show flat response in panels (d--e). Panel (c) extends $\kappa$ to $10.0$ and overlays the fraction of features hitting the floor $M_j = \delta_M = 0.05$: floor activation stays at \textbf{0.0\%} for $\kappa \in [0.5, 2.0]$, climbs to \textbf{11.6\%} at $\kappa=3.0$, \textbf{18.0\%} at $\kappa=4.0$, \textbf{46.7\%} at $\kappa=5.0$, and \textbf{96.9\%} at $\kappa=10.0$ (where mean ARI falls to $0.264$), matching Proposition~\ref{prop:inv}(b)(ii).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{results/figures_v2/fig5_sensitivity.pdf}
+  \caption{Hyperparameter sensitivity under Mixed Same-Scale Correlated noise (4 datasets, 10 runs each, shaded $\pm 1\text{ s.d.}$ bands): (a) membership entropy $\lambda$, (b) feature-weight entropy $\gamma$, (c) extended bandwidth $\kappa \in [0.5, 10.0]$ with active floor fraction $M_j = \delta_M$ confirming Proposition~\ref{prop:inv}(b)(ii), (d) marginal floor $\delta_M$, and (e) core seeding quantile $q_{\mathrm{core}}$.}
+  \label{fig:sens}
+\end{figure*}
+
+% =============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+% =============================================================================
+
+Our theoretical and empirical audits point to six concrete limitations:
+
+\begin{enumerate}
+  \item \textbf{Clean-data efficiency versus contamination resilience:} Quadratic entropy-regularized clustering (Win-ERFCM $0.501$, ERFCM $0.485$) outperforms CC-AFW-EFCM ($0.448$) on clean benchmarks. CC-AFW-EFCM trades modest clean-data efficiency for higher accuracy across moderate cellwise ($0.437$ vs.\ $0.345$), gross cellwise ($0.381$ vs.\ $0.211$), casewise ($0.472$ vs.\ $0.409$), and mixed correlated ($0.374$ vs.\ $0.225$) contamination.
+  \item \textbf{Nemenyi clique power at $N=11$:} Pairwise Wilcoxon--Holm tests confirm gains over all 11 baselines, yet under the conservative all-pairs Nemenyi bound ($\mathrm{CD}_{0.05}=5.02$ for $k=12$), four competitors (Win-ERFCM, CellRFCM, ERFCM, Win-EWFCM) remain inside the top clique on both All-5 and Contaminated-4 rankings. Separating closely ranked robust baselines under Nemenyi requires 20 or more independent benchmarks.
+  \item \textbf{Redescending local minima and 30\% gross breakdown:} Non-convex Welsch losses raise run-to-run ARI dispersion ($0.063$ vs.\ $0.026$ for FCM and $0.042$ for Win-ERFCM) and break down near $\varepsilon = 30\%$ gross cellwise impulses ($0.118$). Practitioners should pair Robust-Core initialization with multi-start restarts (picking the lowest $\mathcal{J}$ across 5--10 seeds).
+  \item \textbf{Cluster-count dependence of fuzziness temperature $\lambda$:} Table~\ref{tab:fuzziness} shows that fixed $\lambda = 0.08$ retains fuzzy overlap on $c=6\text{--}10$ datasets yet turns near-crisp on $c=2\text{--}3$ benchmarks. Users requiring soft boundary uncertainty at small $c$ should raise $\lambda$ to $0.20\text{--}0.30$ or scale $\lambda$ inversely with $\ln c$.
+  \item \textbf{Axis-aligned geometry and exponential runtime constant:} Coordinate-wise weighting models axis-aligned ellipsoids rather than oblique full-covariance clusters \cite{yu2023double,zaccaria2026robust}, limiting performance on radial manifolds such as \texttt{Ionosphere}. While complexity scales as $O(Tncd)$, cellwise exponential calls carry a larger constant factor than quadratic FCM; GPU vectorization or SIMD exponential approximations can shrink this gap on large $(n,d)$.
+  \item \textbf{Theoretical bound scope:} Theorem~\ref{thm:robust}(b) provides a one-step non-collapse guarantee rather than a tight converged stability bound, and our held-out calibration selected defaults at the boundary of its 27-point grid. Deriving the coupled fixed-point influence function and finite-sample breakdown point for $(\mathbf{V},\mathbf{w})$ remains open work.
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =============================================================================
+
+We formulated \textbf{CC-AFW-EFCM}, a coordinate-wise correntropy fuzzy $c$-means algorithm combining per-feature high-breakdown MAD calibration, unsupervised marginal correntropy normalization, and dual Shannon-entropy regularization on memberships and feature weights. Derived through Fenchel--Legendre Half-Quadratic duality, the algorithm runs closed-form block updates in $O(Tncd)$ time with proven monotone objective descent, limit-point stationarity, bounded redescending coordinate scores with conditional asymptotic cellwise isolation, and a one-step weight sensitivity bound incorporating data-dependent scale shifts. Across 11 independent UCI benchmarks ($d$ up to 256) and five regimes against 11 fair baselines, CC-AFW-EFCM attained the top overall ARI ($0.422$), NMI ($0.505$), and ACC ($0.632$), outperforming Win-ERFCM ($0.338$), ERFCM ($0.278$), and diagonal Huber CellRFCM ($0.264$) across all four contaminated regimes while documenting its clean-data trade-off, 30\% gross breakdown boundary, and $\lambda$-dependent fuzziness. Future directions include $c$-adaptive entropy schedules, diagonal-plus-low-rank robust covariance extensions for oblique clusters, and fixed-point breakdown bounds.
+
+\section*{Data and Code Availability}
+To preserve double-blind review, source code, cached datasets, benchmark scripts, and raw JSON logs are archived in an anonymized repository at \url{https://anonymous.4open.science/r/cc-afw-efcm-xxxx}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

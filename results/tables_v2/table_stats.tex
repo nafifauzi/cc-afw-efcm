@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Dataset-level non-parametric statistical validation on $N=11$ independent UCI test datasets (reproducible from Table~\ref{tab:per_dataset_ari}): Friedman average ranks (1 = best), Nemenyi critical difference ($\mathrm{CD}_{0.05}=5.02$), two-sided pairwise Wilcoxon signed-rank tests with Holm--Bonferroni correction, and practical equivalence (ROPE $\pm 0.01$ ARI) win/eq/loss counts.}
+\label{tab:stats}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+Baseline (vs.\ CC-AFW-EFCM) & Rank (All 5) & Mean $\Delta$ARI & ROPE (W/E/L) & $p_{\mathrm{Wilcoxon}}$ & $p_{\mathrm{Holm}}$ & Rank (Cont.\ 4) & $p_{\mathrm{Holm}}$ (Cont.\ 4) \\
+\midrule
+FCM & 7.55$^{\dagger}$ & +0.173 & 10/0/1 & 0.0020 & 0.0176$^{*}$ & 7.36 & 0.0156$^{*}$ \\
+PFCM & 9.27$^{\dagger}$ & +0.214 & 10/0/1 & 0.0020 & 0.0176$^{*}$ & 9.73 & 0.0156$^{*}$ \\
+EWFCM & 7.82$^{\dagger}$ & +0.199 & 10/0/1 & 0.0020 & 0.0176$^{*}$ & 7.55 & 0.0156$^{*}$ \\
+ERFCM & 5.45 & +0.144 & 10/1/0 & 0.0020 & 0.0176$^{*}$ & 6.00 & 0.0107$^{*}$ \\
+KFCM-G & 9.36$^{\dagger}$ & +0.212 & 10/1/0 & 0.0010 & 0.0107$^{*}$ & 9.09 & 0.0107$^{*}$ \\
+L1WMFCM & 8.64$^{\dagger}$ & +0.225 & 11/0/0 & 0.0010 & 0.0107$^{*}$ & 8.09 & 0.0107$^{*}$ \\
+NC-FCM & 7.27$^{\dagger}$ & +0.194 & 10/0/1 & 0.0020 & 0.0176$^{*}$ & 7.64 & 0.0156$^{*}$ \\
+TFCM & 7.27$^{\dagger}$ & +0.181 & 10/0/1 & 0.0020 & 0.0176$^{*}$ & 7.27 & 0.0156$^{*}$ \\
+Win-EWFCM & 5.82 & +0.169 & 9/1/1 & 0.0049 & 0.0176$^{*}$ & 5.82 & 0.0156$^{*}$ \\
+Win-ERFCM & 2.64 & +0.084 & 10/0/1 & 0.0029 & 0.0176$^{*}$ & 3.18 & 0.0156$^{*}$ \\
+CellRFCM & 5.00 & +0.159 & 9/1/1 & 0.0029 & 0.0176$^{*}$ & 4.55 & 0.0156$^{*}$ \\
+\midrule
+\textbf{CC-AFW-EFCM (Proposed)} & \textbf{1.91} & --- & --- & \multicolumn{2}{c}{Friedman $\chi^2=54.40$, $p = 9.98 \times 10^{-8}$} & \textbf{1.73} & $\chi^2=52.22$ \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^{*}$ Significant at $\alpha=0.05$ after Holm--Bonferroni correction; $^{\dagger}$ exceeds Nemenyi $\mathrm{CD}_{0.05}=5.02$ ($k=12, N=11$).} \\
+\end{tabular}
+\end{table*}

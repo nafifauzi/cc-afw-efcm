@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Summary of the 13 real-world UCI datasets: two held-out calibration datasets (excluded from evaluation) and 11 independent benchmark datasets ($N=11$), including natural extreme-cell prevalence ($|z_{\mathrm{MAD}}| > 4$).}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrcl}
+\toprule
+Role & Dataset & $n$ & $d$ & $c$ & IR & Nat.\ Extreme (\%) & Source \\
+\midrule
+Calibration & Iris & 150 & 4 & 3 & 1.00 & 0.0\% & UCI / sklearn \\
+Calibration & Seeds & 210 & 7 & 3 & 1.00 & 0.0\% & UCI (00236) \\
+Test & Wine & 178 & 13 & 3 & 1.48 & 0.3\% & UCI / sklearn \\
+Test & WDBC & 569 & 30 & 2 & 1.68 & 2.2\% & UCI / sklearn \\
+Test & OptDigits & 1797 & 61 & 10 & 1.05 & 3.2\% & UCI / sklearn \\
+Test & Glass & 214 & 9 & 6 & 8.44 & 7.2\% & UCI (glass) \\
+Test & Ionosphere & 351 & 33 & 2 & 1.79 & 2.8\% & UCI (ionosphere) \\
+Test & Dermatology & 366 & 34 & 6 & 5.60 & 0.0\% & UCI (dermatology) \\
+Test & Semeion & 1593 & 256 & 10 & 1.05 & 0.0\% & UCI (semeion) \\
+Test & NewThyroid & 215 & 5 & 3 & 5.00 & 6.3\% & UCI (thyroid) \\
+Test & Ecoli & 336 & 7 & 8 & 71.50 & 0.1\% & UCI (ecoli) \\
+Test & Segment & 2310 & 18 & 7 & 1.00 & 3.4\% & UCI (statlog-segment) \\
+Test & Libras & 360 & 90 & 15 & 1.00 & 0.0\% & UCI (libras) \\
+\bottomrule
+\end{tabular}
+\end{table}

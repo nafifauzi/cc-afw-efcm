@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Audit of Theorem~2(b) under Cellwise Gross (10\%) contamination (5 realizations) and feature-weight behavior under Mixed Same-Scale Correlated noise: empirical converged $\max_j |\ln(w_j^{\mathrm{contam}}/w_j^{\mathrm{clean}})|$ for CC-AFW-EFCM vs.\ fair $n$-normalized EWFCM, theoretical one-step log-bound $2\Delta_{\max}/\gamma$ (fixed-scale vs.\ data-dependent), relative $M_j$ shift, normalized weight entropy $H(\mathbf{w})/\ln d$, and mixed informative-to-noise ratio $\bar{w}_{\mathrm{info}}/\bar{w}_{\mathrm{noise}}$.}
+\label{tab:weight_audit}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+Dataset & $\max|\ln\frac{w'}{w}|$ (CC) & $\max|\ln\frac{w'}{w}|$ (EW) & Bound $2\varepsilon/(\gamma M_{\min})$ & Bound (Data-Dep.) & $\Delta M_j$ (\%) & $H(\mathbf{w})/\ln d$ & Mixed $\bar{w}_{\mathrm{info}}/\bar{w}_{\mathrm{noise}}$ \\
+\midrule
+Wine & 2.989 & 25.740 & 2.09 & 6.33 & 13.9\% & 0.928 & 1.72$\times$ \\
+WDBC & 3.802 & 21.558 & 1.80 & 4.93 & 11.3\% & 0.941 & 1.54$\times$ \\
+OptDigits & 2.321 & 2.166 & 10.00 & 87.59 & 47.1\% & 0.969 & 1.23$\times$ \\
+Glass & 1.647 & 27.631 & 4.60 & 33.50 & 13.8\% & 0.933 & 1.78$\times$ \\
+Ionosphere & 3.664 & 22.937 & 4.64 & 34.67 & 14.2\% & 0.935 & 1.39$\times$ \\
+Dermatology & 3.741 & 3.756 & 8.92 & 75.40 & 29.6\% & 0.956 & 2.22$\times$ \\
+Semeion & 4.222 & 1.863 & 10.00 & 87.41 & 34.2\% & 0.979 & 1.42$\times$ \\
+NewThyroid & 2.127 & 27.631 & 1.84 & 4.88 & 12.0\% & 0.885 & 0.75$\times$ \\
+Ecoli & 1.956 & 26.799 & 10.00 & 86.98 & 44.4\% & 0.851 & 2.36$\times$ \\
+Segment & 2.335 & 22.011 & 10.00 & 87.34 & 20.3\% & 0.891 & 2.42$\times$ \\
+Libras & 1.683 & 7.254 & 2.11 & 6.76 & 14.2\% & 0.976 & 2.37$\times$ \\
+\midrule
+\textit{Mean} & 2.772 & 17.213 & 6.00 & 46.89 & 23.2\% & 0.931 & 1.74$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

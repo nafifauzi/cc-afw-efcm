@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Per-dataset ARI (5-regime dataset mean using Casewise Inliers ARI, serving as the $N=11$ independent statistical units in Table~\ref{tab:stats}) alongside dataset mean runtime (ms) and iterations of CC-AFW-EFCM. \textbf{Bold}: best; \underline{underline}: second-best per dataset.}
+\label{tab:per_dataset_ari}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{lcccccccccccc|rr}
+\toprule
+Dataset & FCM & PFCM & EWFCM & ERFCM & KFCM-G & L1WM & NC-FCM & TFCM & WinEW & WinER & CellR & CC-AFW & Time & Iter \\
+\midrule
+Wine & 0.462 & 0.387 & 0.409 & 0.428 & 0.443 & 0.462 & 0.479 & 0.478 & 0.415 & \underline{0.595} & 0.502 & \textbf{0.794} & 29.4 & 16.8 \\
+WDBC & 0.519 & 0.464 & 0.526 & 0.510 & 0.481 & 0.332 & 0.514 & 0.498 & 0.550 & 0.650 & \underline{0.677} & \textbf{0.755} & 118.7 & 25.6 \\
+OptDigits & 0.131 & 0.027 & 0.135 & 0.275 & 0.055 & 0.145 & 0.133 & 0.144 & 0.139 & \underline{0.308} & 0.078 & \textbf{0.452} & 13314.2 & 76.4 \\
+Glass & 0.091 & 0.101 & 0.114 & 0.089 & 0.110 & 0.076 & 0.072 & 0.079 & \textbf{0.169} & 0.107 & 0.156 & \underline{0.160} & 108.1 & 40.3 \\
+Ionosphere & 0.098 & 0.103 & 0.106 & 0.083 & 0.071 & 0.044 & 0.100 & 0.099 & \textbf{0.162} & \underline{0.113} & 0.101 & 0.080 & 82.5 & 28.5 \\
+Dermatology & 0.356 & 0.254 & 0.372 & 0.465 & 0.317 & 0.340 & 0.376 & 0.372 & 0.345 & \underline{0.515} & 0.366 & \textbf{0.628} & 296.2 & 35.9 \\
+Semeion & 0.126 & 0.029 & 0.119 & \underline{0.178} & 0.113 & 0.017 & 0.124 & 0.122 & 0.132 & 0.151 & 0.131 & \textbf{0.230} & 34830.3 & 48.6 \\
+NewThyroid & 0.338 & 0.354 & 0.133 & 0.236 & 0.100 & 0.050 & 0.061 & 0.226 & 0.272 & \underline{0.386} & 0.183 & \textbf{0.436} & 60.7 & 44.8 \\
+Ecoli & 0.288 & 0.288 & 0.206 & 0.318 & 0.270 & 0.316 & 0.276 & 0.277 & 0.225 & \underline{0.342} & 0.304 & \textbf{0.389} & 208.2 & 47.2 \\
+Segment & 0.266 & 0.247 & 0.278 & 0.298 & 0.267 & 0.286 & 0.286 & 0.279 & 0.301 & \underline{0.302} & \underline{0.302} & \textbf{0.453} & 1582.8 & 38.5 \\
+Libras & 0.071 & 0.037 & 0.064 & 0.178 & 0.087 & 0.108 & 0.091 & 0.085 & 0.078 & \underline{0.250} & 0.101 & \textbf{0.270} & 3600.8 & 60.8 \\
+\midrule
+\textit{Mean} & 0.250 & 0.208 & 0.224 & 0.278 & 0.210 & 0.198 & 0.228 & 0.242 & 0.254 & \underline{0.338} & 0.264 & \textbf{0.422} & 4930.2 & 42.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}

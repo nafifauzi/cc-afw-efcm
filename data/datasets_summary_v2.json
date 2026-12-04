@@ -1,0 +1,262 @@
+[
+  {
+    "name": "Iris",
+    "role": "cal",
+    "n": 150,
+    "d": 4,
+    "c": 3,
+    "class_counts": [
+      50,
+      50,
+      50
+    ],
+    "imbalance_ratio": 1.0,
+    "natural_outlier_cell_pct": 0.0,
+    "source": "UCI / sklearn",
+    "description": "Fisher Iris botanical measurements",
+    "file": "data/Iris.npz"
+  },
+  {
+    "name": "Seeds",
+    "role": "cal",
+    "n": 210,
+    "d": 7,
+    "c": 3,
+    "class_counts": [
+      70,
+      70,
+      70
+    ],
+    "imbalance_ratio": 1.0,
+    "natural_outlier_cell_pct": 0.0,
+    "source": "UCI (00236)",
+    "description": "Wheat kernel geometrical measurements",
+    "file": "data/Seeds.npz"
+  },
+  {
+    "name": "Wine",
+    "role": "test",
+    "n": 178,
+    "d": 13,
+    "c": 3,
+    "class_counts": [
+      59,
+      71,
+      48
+    ],
+    "imbalance_ratio": 1.4791666666666667,
+    "natural_outlier_cell_pct": 0.35,
+    "source": "UCI / sklearn",
+    "description": "Italian wine chemical analysis",
+    "file": "data/Wine.npz"
+  },
+  {
+    "name": "WDBC",
+    "role": "test",
+    "n": 569,
+    "d": 30,
+    "c": 2,
+    "class_counts": [
+      212,
+      357
+    ],
+    "imbalance_ratio": 1.6839622641509433,
+    "natural_outlier_cell_pct": 2.16,
+    "source": "UCI / sklearn",
+    "description": "Wisconsin Diagnostic Breast Cancer",
+    "file": "data/WDBC.npz"
+  },
+  {
+    "name": "OptDigits",
+    "role": "test",
+    "n": 1797,
+    "d": 61,
+    "c": 10,
+    "class_counts": [
+      178,
+      182,
+      177,
+      183,
+      181,
+      182,
+      181,
+      179,
+      174,
+      180
+    ],
+    "imbalance_ratio": 1.0517241379310345,
+    "natural_outlier_cell_pct": 3.23,
+    "source": "UCI / sklearn",
+    "description": "Optical Handwritten Digits (8x8)",
+    "file": "data/OptDigits.npz"
+  },
+  {
+    "name": "Glass",
+    "role": "test",
+    "n": 214,
+    "d": 9,
+    "c": 6,
+    "class_counts": [
+      70,
+      76,
+      17,
+      13,
+      9,
+      29
+    ],
+    "imbalance_ratio": 8.444444444444445,
+    "natural_outlier_cell_pct": 7.21,
+    "source": "UCI (glass)",
+    "description": "Forensic glass oxide compositions (7.2% natural extreme cells)",
+    "file": "data/Glass.npz"
+  },
+  {
+    "name": "Ionosphere",
+    "role": "test",
+    "n": 351,
+    "d": 33,
+    "c": 2,
+    "class_counts": [
+      126,
+      225
+    ],
+    "imbalance_ratio": 1.7857142857142858,
+    "natural_outlier_cell_pct": 2.75,
+    "source": "UCI (ionosphere)",
+    "description": "Radar returns from the ionosphere",
+    "file": "data/Ionosphere.npz"
+  },
+  {
+    "name": "Dermatology",
+    "role": "test",
+    "n": 366,
+    "d": 34,
+    "c": 6,
+    "class_counts": [
+      112,
+      61,
+      72,
+      49,
+      52,
+      20
+    ],
+    "imbalance_ratio": 5.6,
+    "natural_outlier_cell_pct": 0.0,
+    "source": "UCI (dermatology)",
+    "description": "Clinical and histopathological dermatology features",
+    "file": "data/Dermatology.npz"
+  },
+  {
+    "name": "Semeion",
+    "role": "test",
+    "n": 1593,
+    "d": 256,
+    "c": 10,
+    "class_counts": [
+      161,
+      162,
+      159,
+      159,
+      161,
+      159,
+      161,
+      158,
+      155,
+      158
+    ],
+    "imbalance_ratio": 1.0451612903225806,
+    "natural_outlier_cell_pct": 0.0,
+    "source": "UCI (semeion)",
+    "description": "Handwritten digits (16x16 pixels, d=256)",
+    "file": "data/Semeion.npz"
+  },
+  {
+    "name": "NewThyroid",
+    "role": "test",
+    "n": 215,
+    "d": 5,
+    "c": 3,
+    "class_counts": [
+      150,
+      35,
+      30
+    ],
+    "imbalance_ratio": 5.0,
+    "natural_outlier_cell_pct": 6.33,
+    "source": "UCI (thyroid)",
+    "description": "Clinical thyroid gland tests (heavy-tailed natural anomalies)",
+    "file": "data/NewThyroid.npz"
+  },
+  {
+    "name": "Ecoli",
+    "role": "test",
+    "n": 336,
+    "d": 7,
+    "c": 8,
+    "class_counts": [
+      143,
+      77,
+      2,
+      2,
+      35,
+      20,
+      5,
+      52
+    ],
+    "imbalance_ratio": 71.5,
+    "natural_outlier_cell_pct": 0.12,
+    "source": "UCI (ecoli)",
+    "description": "Protein localization sites in E. coli",
+    "file": "data/Ecoli.npz"
+  },
+  {
+    "name": "Segment",
+    "role": "test",
+    "n": 2310,
+    "d": 18,
+    "c": 7,
+    "class_counts": [
+      330,
+      330,
+      330,
+      330,
+      330,
+      330,
+      330
+    ],
+    "imbalance_ratio": 1.0,
+    "natural_outlier_cell_pct": 3.44,
+    "source": "UCI (statlog-segment)",
+    "description": "Outdoor image segmentation descriptors",
+    "file": "data/Segment.npz"
+  },
+  {
+    "name": "Libras",
+    "role": "test",
+    "n": 360,
+    "d": 90,
+    "c": 15,
+    "class_counts": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "imbalance_ratio": 1.0,
+    "natural_outlier_cell_pct": 0.0,
+    "source": "UCI (libras)",
+    "description": "Brazilian sign language hand-movement trajectories (d=90)",
+    "file": "data/Libras.npz"
+  }
+]
